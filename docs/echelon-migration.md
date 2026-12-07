@@ -201,5 +201,10 @@ These are open; none is hidden by a passing check.
   flag.
 - **No upstream issues or pull requests were filed** for the findings above.
   This session's GitHub access is limited to this repository.
-- **CI has not yet run these workflow changes.** They take effect on the pull
-  request.
+- **CI needed a pinned SDK.** GitHub's ubuntu runner image preinstalls .NET
+  SDK 11, which `dotnet` selected over the 10.0.x that `setup-dotnet` installs
+  when `global.json` had no `sdk` entry. The WebAssembly publish then failed for
+  want of the `wasm-tools-net10` workload. `global.json` now pins the 10 band
+  (`rollForward: latestFeature`). With that, the pull request's CI passed:
+  58 unit tests, deterministic build, `verify-site`, 71 browser tests
+  (`site.spec.mjs` and `echelon.spec.mjs`) and 600 conformance checks.
