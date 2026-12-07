@@ -58,7 +58,7 @@ module ReleaseGates =
         else
             Directory.EnumerateFiles(directory, "*", SearchOption.AllDirectories)
             |> Seq.filter (fun path ->
-                textExtensions.Contains((Path.GetExtension(path) |> Option.ofObj |> Option.defaultValue "").ToLowerInvariant())
+                textExtensions.Contains((Path.GetExtension(path) |> NullableText.orEmpty).ToLowerInvariant())
                 && not (
                     Path.GetRelativePath(directory, path).Split([| '/'; '\\' |])
                     |> Array.exists ignoredDirectories.Contains
@@ -265,8 +265,7 @@ module ReleaseGates =
                    let html = File.ReadAllText path
                    let title =
                        Net.WebUtility.HtmlDecode(titlePattern.Match(html).Groups["title"].Value)
-                       |> Option.ofObj
-                       |> Option.defaultValue ""
+                       |> NullableText.orEmpty
                    let robots = robotsPattern.Match(html) |> fun found -> if found.Success then found.Groups["robots"].Value else "index"
                    let images = count imagePattern html
 

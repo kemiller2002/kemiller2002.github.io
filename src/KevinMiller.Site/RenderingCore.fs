@@ -34,7 +34,7 @@ module RenderingCore =
     let siteTagline = "Engineering · Systems · Judgment"
 
     let encode (value: string) : string =
-        WebUtility.HtmlEncode(value) |> Option.ofObj |> Option.defaultValue ""
+        WebUtility.HtmlEncode(value) |> NullableText.orEmpty
 
     let routeUrl route =
         if route = "/" then siteUrl else siteUrl + route
