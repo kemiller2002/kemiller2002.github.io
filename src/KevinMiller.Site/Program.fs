@@ -76,6 +76,15 @@ module Program =
             |> Path.GetFullPath
 
         match command with
+        | "restore" ->
+            match Vendor.restore root with
+            | Ok files ->
+                printfn "Restored %d verified Echelon file(s) from %s." files.Length Vendor.lockFileName
+                0
+            | Error errors ->
+                errors |> List.iter (eprintfn "ERROR RESTORE: %s")
+                1
+
         | "validate" ->
             let analysis = SiteBuild.analyze root
             let errors = printAnalysis analysis
@@ -142,5 +151,5 @@ module Program =
 
         | other ->
             eprintfn "ERROR CLI: unsupported command '%s'." other
-            eprintfn "Usage: validate [--root PATH] | build [--root PATH] [--out PATH] | verify-site [--root PATH] [--out PATH] | verify-build [--root PATH]"
+            eprintfn "Usage: restore [--root PATH] | validate [--root PATH] | build [--root PATH] [--out PATH] | verify-site [--root PATH] [--out PATH] | verify-build [--root PATH]"
             2

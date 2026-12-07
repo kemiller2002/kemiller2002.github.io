@@ -5,18 +5,25 @@ open Xunit
 
 type RenderingTests() =
     let assertFormaShell (html: string) =
-        Assert.Contains("class=\"ef-site\"", html)
-        Assert.Contains("class=\"ef-site-header\"", html)
-        Assert.Contains("class=\"ef-site-footer\"", html)
-        Assert.Contains("/assets/forma/forma-echelon-marketing.css", html)
-        Assert.Contains("/site.css", html)
+        Assert.Contains("class=\"forma-site\"", html)
+        Assert.Contains("class=\"forma-site-header\"", html)
+        Assert.Contains("class=\"forma-site-footer\"", html)
+        Assert.Contains("data-forma-brand=\"echelon\"", html)
+        Assert.Contains("<link rel=\"stylesheet\" href=\"/assets/forma/forma-marketing.css\">", html)
+        Assert.Contains("<link rel=\"stylesheet\" href=\"/assets/echelon/echelon.css\">", html)
+        Assert.Contains("<link rel=\"stylesheet\" href=\"/assets/echelon/echelon-marketing.css\">", html)
+        Assert.Contains("<link rel=\"stylesheet\" href=\"/assets/folio/print.css\" media=\"print\">", html)
+        Assert.DoesNotContain("site.css", html)
+        Assert.DoesNotContain("forma-all.css", html)
+        // Editorial pages are static HTML: no script, no WebAssembly.
+        Assert.DoesNotContain("<script type=\"module\"", html)
 
     [<Fact>]
     member _.AboutUsesEditorialFormaSurface() =
         let html = Rendering.about ()
         assertFormaShell html
         Assert.Contains("<link rel=\"canonical\" href=\"https://kevinmmiller.us/about/\">", html)
-        Assert.Contains("class=\"ef-prose\"", html)
+        Assert.Contains("class=\"forma-prose\"", html)
         Assert.DoesNotContain("grid-two", html)
         Assert.DoesNotContain("card-title", html)
 
@@ -114,7 +121,8 @@ Draft content that must not be republished.
             index <- html.IndexOf(marker, index + marker.Length, System.StringComparison.Ordinal)
 
         Assert.Equal(1, count)
-        Assert.Contains("href=\"/\" aria-current=\"page\">Home</a>", html)
+        Assert.Contains("class=\"forma-site-header__brand\" href=\"/\" aria-current=\"page\">", html)
+        Assert.Contains("Published here", html)
 
     [<Fact>]
     member _.ArticleExplainsRelatedContentRule() =
@@ -153,3 +161,92 @@ Draft content that must not be republished.
         Assert.Contains("shared tags and categories", html)
         Assert.Contains("Related", html)
 
+    [<Fact>]
+    member _.ArticleFollowsFolioRecipesInsideFormaDocumentationLayout() =
+        let post =
+            let path = "site-src/posts/2026-01-10-current.md"
+            let source = "---\ntitle: \"Current\"\ndate: 2026-01-10\ndescription: \"A subtitle.\"\n---\nBody.\n"
+
+            let identity =
+                match SourceIdentity.tryCreate path with
+                | Ok value -> value
+                | Error finding -> failwith finding.Message
+
+            match FrontMatterParser.parse path source |> Result.bind (fun document -> Publication.validate identity document |> Result.map fst) with
+            | Ok value -> value
+            | Error findings -> failwithf "Expected post to validate, got %A" findings
+
+        let body = "<h2 id=\"one\">One</h2><p>a</p><h2 id=\"two\">Two <em>more</em></h2><p>b</p>"
+        let html = Rendering.article post body None None []
+        assertFormaShell html
+        Assert.Contains("<article class=\"forma-doc__content ef-article\"", html)
+        Assert.Contains("<header class=\"ef-article-header\">", html)
+        Assert.Contains("data-kicker", html)
+        Assert.Contains("data-subtitle role=\"doc-subtitle\">A subtitle.</p>", html)
+        Assert.Contains("class=\"forma-facts ef-meta-list\"", html)
+        Assert.Contains("class=\"forma-prose ef-longform\"", html)
+        Assert.Contains("<h1 id=\"article-title\">Current</h1>", html)
+        Assert.Contains("<a href=\"#two\">Two more</a>", html)
+        Assert.Contains("\"@type\": \"BlogPosting\"", html)
+        Assert.Contains("<meta property=\"article:published_time\" content=\"2026-01-10\">", html)
+        Assert.DoesNotContain("forma-breadcrumbs", html)
+
+    [<Fact>]
+    member _.SearchIsTheOnlyInteractivePageAndShipsCompleteHtml() =
+        let html = Rendering.search []
+        Assert.Contains("<link rel=\"stylesheet\" href=\"/assets/forma/forma-all.css\">", html)
+        Assert.DoesNotContain("forma-marketing.css", html)
+        Assert.Contains("<script type=\"module\" src=\"/app/search.js\"></script>", html)
+        Assert.Contains("data-requires-engine", html)
+        Assert.Contains("inert", html)
+        Assert.Contains("<noscript>", html)
+        Assert.Contains("data-event=\"queryChanged\"", html)
+        Assert.Contains("data-each=\"results\"", html)
+
+    [<Fact>]
+    member _.NoRenderedPageCarriesKnockout() =
+        let pages =
+            [ Rendering.home []
+              Rendering.about ()
+              Rendering.contact ()
+              Rendering.speaking ()
+              Rendering.work ()
+              Rendering.speakerBio ()
+              Rendering.notFound ()
+              Rendering.search [] ]
+
+        pages |> List.iter (fun html -> Assert.Empty(ReleaseGates.forbiddenFrameworkUses html))
+
+    [<Fact>]
+    member _.TheForbiddenFrameworkGateRecognizesKnockout() =
+        // Assembled so no file in the repository contains the forbidden text.
+        let library = System.String.Concat("knock", "out")
+        let page = $"<script src=\"https://cdn.jsdelivr.net/npm/{library}@3.5.1/build/output/{library}-latest.js\"></script>"
+        Assert.NotEmpty(ReleaseGates.forbiddenFrameworkUses page)
+        Assert.NotEmpty(ReleaseGates.forbiddenFrameworkUses ("<p data-bind" + "=\"text: title\"></p>"))
+        Assert.NotEmpty(ReleaseGates.forbiddenFrameworkUses ("ko" + ".applyBindings(model);"))
+        Assert.NotEmpty(ReleaseGates.forbiddenFrameworkUses $"{{ \"dependencies\": {{ \"{library}\": \"^3.5.1\" }} }}")
+        Assert.NotEmpty(ReleaseGates.forbiddenFrameworkUses $"import ko from \"{library}\";")
+        // Naming the removed library in prose is not a use of it.
+        Assert.Empty(ReleaseGates.forbiddenFrameworkUses $"{library} was removed; Limen owns bindings.")
+        // Limen's own binding attributes are not the removed framework.
+        Assert.Empty(ReleaseGates.forbiddenFrameworkUses "<input data-bind-value=\"query\" data-bind-disabled=\"busy\">")
+
+
+    [<Fact>]
+    member _.ExcerptsNeverRepeatTheTitleTheBodyOpensWith() =
+        let path = "site-src/posts/2026-01-11-negotiation.md"
+        let source = "---\ntitle: \"Negotiation Is Design\"\ndate: 2026-01-11\n---\n# Negotiation Is Design\n\nEvery trade-off needs evidence.\n"
+
+        let identity =
+            match SourceIdentity.tryCreate path with
+            | Ok value -> value
+            | Error finding -> failwith finding.Message
+
+        let post =
+            match FrontMatterParser.parse path source |> Result.bind (fun document -> Publication.validate identity document |> Result.map fst) with
+            | Ok value -> value
+            | Error findings -> failwithf "Expected post to validate, got %A" findings
+
+        Assert.Equal("Every trade-off needs evidence.", Articles.excerpt 200 post)
+        Assert.Equal("Negotiation Is Design", (Articles.searchEntry post).Title)

@@ -56,8 +56,10 @@ build-iPhoneSimulator/
 **/bin/
 **/obj/
 
-# Forma release assets are restored from forma.lock during the build.
-/assets/forma/
+# Echelon release assets are restored from echelon.lock.json (verified by
+# sha256) before the build; they are build inputs, never committed.
+/vendor/site/
+/vendor/nuget/*.nupkg
 /dist-v2/
 
 # Local platform/tool artifacts
@@ -67,3 +69,9 @@ build-iPhoneSimulator/
 
 # Playwright output (UI conformance evidence is uploaded by CI)
 **/test-results/
+
+# Browser-test installs and results (CI installs without a lock file).
+/tests/browser/node_modules/
+/tests/browser/package-lock.json
+/tests/browser/test-results/
+/TestResults/

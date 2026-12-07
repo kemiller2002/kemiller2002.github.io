@@ -12,15 +12,22 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="../KevinMiller.Site.Search/KevinMiller.Site.Search.fsproj" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Compile Include="Domain.fs" />
+    <Compile Include="Vendor.fs" />
     <Compile Include="FrontMatter.fs" />
     <Compile Include="Markdown.fs" />
+    <Compile Include="Articles.fs" />
     <Compile Include="Syndication.fs" />
     <Compile Include="RenderingCore.fs" />
     <Compile Include="RenderingEditorial.fs" />
     <Compile Include="RenderingPages.fs" />
     <Compile Include="Rendering.fs" />
     <Compile Include="Build.fs" />
+    <Compile Include="ReleaseGates.fs" />
     <Compile Include="Verification.fs" />
     <Compile Include="Program.fs" />
   </ItemGroup>

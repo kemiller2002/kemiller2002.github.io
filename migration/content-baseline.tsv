@@ -1,0 +1,175 @@
+# Content baseline captured from the main-branch build (commit 37e4a74) before the Echelon-native migration.
+# route	robots	image-count	title
+/2014/01/15/Generating-SQL.html	index	0	Generating SQL
+/2014/03/09/Brackets.html	index	0	Brackets
+/2014/03/10/The-Book-Of-F#.html	index	1	The Book Of F#
+/2014/03/10/the-book-of-f.html	index	1	The Book Of F#
+/2014/03/12/Non-Failing-Scripts-.html	index	0	Non Failing Scripts
+/2014/03/12/non-failing-scripts.html	index	0	Non Failing Scripts
+/2014/03/16/Find-a-Guid-In-a-Haystack.html	index	0	Find a Guid In a Haystack
+/2014/03/20/Where-s-The-Scope.html	index	0	Where's The Scope
+/2014/03/20/wheres-the-scope.html	index	0	Where's The Scope
+/2014/03/23/Please-Spell-For-Me.html	index	6	Please Spell For Me
+/2014/03/28/you-get-an-update-and-you-get-an-update-and-you-get-an-update.html	index	0	You Get an Update, and You Get an Update, and You Get an Update
+/2014/03/29/Language-Comparison-Euler-Problem-One.html	index	0	Language Comparison Euler Problem One
+/2014/04/02/oh-snap-restore.html	index	4	Oh Snap! (Restore)
+/2014/04/06/jsiooa-nvrtai-sncgtpi---sorting-in-javascript.html	index	0	JSIooa nvrtai Sncgtpi -> Sorting In JavaScript
+/2014/04/13/cut-the-header-off-and-the-body-will-die-well-not-really.html	index	3	Cut the Header Off and the Body will Die (Well not really)
+/2014/04/16/Adding-New-Web-Applications.html	index	4	Adding New Web Applications
+/2014/05/27/Return-From-The-Void.html	index	0	Return From The Void
+/2014/06/11/The-Shake-and-Bake-Dashboard.html	index	1	The Shake and Bake Dashboard
+/2014/06/15/environments-you-all-look-the-same-to-me.html	index	5	Environments, You All Look the Same to Me
+/2014/07/13/can-i-at-least-get-your-name-before-we-do-this.html	index	2	Can I at Least Get Your Name Before We do This?
+/2014/08/03/under-the-mattress-or-compiled-code-is-not-a-good-place-to-hide-passwords.html	index	9	Under The Mattress (or Compiled Code) is Not a Good Place to Hide Passwords
+/2014/10/26/I-m-out-of-Range?-You-re-out-of-Range!.html	index	7	I'm out of Range? You're out of Range!
+/2014/10/26/im-out-of-range-youre-out-of-range.html	index	7	I'm out of Range? You're out of Range!
+/2014/11/09/Mockups---Now-with-moving-pictures.html	index	2	Mockups - Now with moving pictures
+/2014/11/24/wait-wait-dont-tell-meon-second-thought.html	index	4	Wait Wait Don't Tell Me.....On Second Thought
+/2014/12/01/are-you-finally-going-to-do-something-about-this.html	index	0	Are you finally going to do something about this?
+/2014/12/15/did-you-forget-to-create-a-nuget-package-again.html	index	2	Did You Forget to Create a Nuget Package Again?
+/2015/01/05/Reclaiming-Stored-Procedure-Code.html	index	1	Reclaiming Stored Procedure Code
+/2015/01/12/its-ok-its-just-us-two-rows-joined-vertical-partitioning-or-when-a-1x1-table-relationship-makes-sense.html	index	6	It's O.K. It's Just Us Two Rows Joined: Vertical Partitioning Or When a 1x1 Table Relationship Makes Sense
+/2015/03/30/i-thought-you-were-the-new-method.html	index	12	I thought you were the new method?
+/2015/04/25/Compile-Time-Stored-Procedures.html	index	2	Compile Time Stored Procedures
+/2015/10/19/Quick-and-Dirty-Data-Auditing.html	index	0	Quick and Dirty Data Auditing
+/2016/02/09/application-performance-monitoring-in-net.html	index	0	Application Performance Monitoring in .NET
+/2016/02/22/just-write-it-here-ill-handle-the-rest.html	index	3	Just write it here, I'll handle the rest
+/2016/02/29/Pushing-Data.html	index	0	Pushing Data
+/2016/03/07/Configuring-Logic.html	index	0	Configuring Logic
+/2016/03/14/Minutes-and-Seconds.html	index	0	Minutes and Seconds
+/2016/03/21/Project-Oxford---Image-Text-Detection.html	index	2	Project Oxford - Image Text Detection
+/2016/07/06/its-ok-my-eval-is-sandboxed-no-its-not.html	index	0	It's OK, My eval is Sandboxed (No It's Not)
+/2016/08/27/c-7-additions---tuples.html	index	7	C# 7 Additions - Tuples
+/2016/08/28/c-7-additions-local-functions.html	index	2	C# 7 Additions – Local Functions
+/2016/08/29/c-7-additions-deconstructors.html	index	0	C# 7 Additions – Deconstructors
+/2016/08/30/c-7-additions-out-variables.html	index	1	C# 7 Additions – Out Variables
+/2016/08/31/c-7-additions-ref-variables.html	index	1	C# 7 Additions – ref Variables
+/2016/09/01/c-7-additions-throw-expressions.html	index	0	C# 7 Additions – Throw Expressions
+/2016/09/02/c-7-additions-literals.html	index	0	C# 7 Additions – Literals
+/2016/09/06/c-7-additions---pattern-matching.html	index	0	C# 7 Additions - Pattern Matching
+/2016/09/07/c-7-overview.html	index	0	C# 7 Overview
+/2017/03/01/Indy-Code().html	index	0	Indy.Code()
+/2017/03/01/indycode.html	index	0	Indy.Code()
+/2017/03/02/happy-birthday-visual-studio.html	index	0	Happy Birthday Visual Studio!
+/2017/06/05/quirks-with-pattern-matching-in-c-7.html	index	11	Quirks with Pattern Matching in C# 7
+/2017/06/23/a-stroll-around-c-7.html	index	0	A Stroll Around C# 7
+/2017/07/02/Practice.html	index	0	Practice
+/2017/07/10/a-stroll-around-c-7-remote-viewing.html	index	0	A Stroll Around C# 7 Remote Viewing
+/2017/09/29/Regular-Expressions-Presentation.html	index	0	Regular Expressions Presentation
+/2017/11/05/Functional-Languages-in-the-Workplace.html	index	0	Functional Languages in the Workplace
+/2017/11/19/are-you-null.html	index	0	Are you Null?
+/2017/12/26/always-answer-the-phone-respond-to-the-email-and-go-to-the-interview.html	index	0	Always Answer the Phone, Respond to the Email, and Go to the Interview
+/2021/12/01/Dynamic-Testing-Is-Better-Than-No-Testing-At-All.html	index	0	Dynamic Testing Is Better Than No Testing At All
+/2021/12/01/Language-Comparison-Euler-Problem-Two.html	index	0	Language Comparison Euler Problem Two
+/2021/12/01/What-is-says-not-how-it-looks.html	index	0	What is says not how it looks
+/2021/12/01/its-time-for-all-you-sql-objects-to-get-in-your-proper-execution-order.html	index	2	It's Time For All You SQL Objects to get in Your Proper Execution Order
+/2021/12/23/i-thought-var-gozer-was-a-man-its-whatever-it-wants-to-be.html	index	0	I thought (var) Gozer was a man.  It's whatever it wants to be.
+/2021/12/23/looking-back-at-c.html	index	0	Looking back at C#
+/2021/12/24/reflection.html	index	0	Looking back at C#
+/2023/10/04/Types-A-Reflection.html	noindex	0	I thought (var) Gozer was a man.  It's whatever it wants to be.
+/2025/01/15/What-is-AI-good-for.html	index	0	What is AI good for?
+/2025/01/15/stop_measuring_the_gap.html	index	0	Stop Measuring the Gap. Measure the Next Step.
+/2025/02/19/never-start.html	index	0	Why Small Steps Beat Big Goals Every Time
+/2025/03/07/Finding-The-Right-Person.html	index	0	Finding the right person
+/2025/03/15/ai-and-our-obsession-with-authenticity.html	index	0	AI and our Obsession with Authenticity
+/2025/03/22/intuitive-what-is-it.html	index	0	Intuitive, what is it?
+/2025/03/22/reduce-over-functions-or-data-data-everywhere.html	index	0	Reduce over functions or Data, Data Everywhere
+/2025/03/25/Start-Feeling-The-Vibe.html	index	0	Start Feeling the Vibe
+/2025/03/31/Self-Respect.html	noindex	0	Self Respect
+/2025/03/31/javascript-function-reduce.html	noindex	0	Reduce over functions or Data, Data Everywhere
+/2025/04/08/great-ideas.html	index	0	Great Ideas
+/2025/04/16/Not-Afraid-of-AI.html	index	0	Not Afraid of AI
+/2025/04/30/a-lesson-in-blind-trust.html	index	0	A Lesson in Blind Trust
+/2025/05/07/Observing.html	index	0	Observing
+/2025/05/07/the-coffee-queue-how-developers-solve-real-problems.html	index	0	The Coffee Queue: How Developers Solve Real Problems
+/2025/05/20/Coffee.html	index	0	The Coffee Queue: How Developers Solve Real Problems
+/2025/05/28/the-one-who-showed-up.html	index	0	The One Who Showed Up
+/2025/06/05/the-45-tool-that-saved-my-35k-bathroomand-what-it-taught-me-about-building-software.html	index	0	The $45 Tool That Saved My $35K Bathroom—And What It Taught Me About Building Software
+/2025/07/15/bad-assumptions.html	index	0	Bad Assumptions
+/2025/12/03/Rejection.html	index	0	A Rejection, a Misconception, and What It Actually Means
+/2025/12/04/cost-of-keeping.html	index	0	The Cost of Keeping Something: A Real-World Lesson in Incentives, Technology, and Human Behavior
+/2025/12/05/didnt-expect-concrete.html	index	0	I Didn’t Plan to Become an Expert in Concrete Forensics — But Then a Client’s $100K Project Failed in Front of Me
+/2025/12/07/failure-as-a-clue.html	index	0	Failure as a Clue: What Postmortems Get Wrong
+/2025/12/08/broken.html	index	0	The Deadline That Nearly Broke Me
+/2025/12/08/burnout.html	index	0	The Leadership Trap of Perfection: What Tom West Taught Me
+/2025/12/08/calm-leader.html	index	0	The Calm Leader: How Perception, Preparation, and Clarity Change Everything
+/2025/12/09/meeting-that-wasnt.html	index	0	The Meeting That Wasn't a Discussion
+/2025/12/10/books.html	index	0	On Pattern, Practice, and the Books That Built My Mind
+/2025/12/10/dont-need-experise.html	index	0	You Don’t Need Expertise Today — You Need Documentation Today
+/2025/12/10/urgency.html	index	0	Urgency Without Panic: The Discipline of Moving Fast Without Falling Apart
+/2025/12/15/WNL-Mistakes.html	index	0	When “Within Normal Limits” Is the Most Dangerous Result
+/2025/12/18/prepared.html	index	0	You Win Most Problems Before They Start
+/2025/12/19/clarity-expensive.html	index	0	Clarity Is Expensive. Confusion Is Catastrophic.
+/2025/12/21/measure-time.html	index	0	We Measure Time Because It’s Convenient. Not Because It’s Correct.
+/2025/12/22/professional-defensivism.html	index	0	Defensive Professionalism: The Quiet Cousin of Defensive Medicine
+/2025/12/26/optics.html	index	0	Outcomes, Not Optics: Why Misalignment Breaks Teams
+/2025/12/27/magic-negotiation.html	index	0	Negotiation Is Closer to Magic Than Chess
+/2025/12/28/negotiation-metaphore-breaks.html	index	0	Where the Magic Metaphor Breaks
+/2025/12/30/hiring-negotiation.html	index	0	Hiring, Vendors, and the Cost of Cornering People
+/2026/01/01/employee-common-knowledge.html	index	0	Common Knowledge Is Why Employees Leave Before You Expect It
+/2026/01/01/everyone_starts_at_zero.html	index	0	Everyone Starts at Zero: The Lie We Tell Ourselves About Hard Things
+/2026/01/02/books-shape.html	index	0	The Books That Shape How Systems Think
+/2026/01/02/the_moment_math_broke_me.html	index	0	The Moment Math Broke Me — And What It Taught Me About Fear
+/2026/01/03/why_difficulty_is_an_illusion.html	index	0	Why Difficulty Is an Illusion
+/2026/01/04/scale-framework.html	index	0	When Validated Frameworks Stop Being True
+/2026/01/04/skill_isnt_talent.html	index	0	Skill Isn’t Talent — It’s Time and Repetition
+/2026/01/05/staircase_vs_wall.html	index	0	The Staircase vs. the Wall: How We Misjudge Difficulty
+/2026/01/06/consistency.html	index	0	Consistency Is Underrated
+/2026/01/06/the_real_reason_most_people_quit_before_they_begin.html	index	0	The Real Reason Most People Quit Before They Begin
+/2026/01/07/team-learning.html	index	0	Learning, Ownership, and When to Pick Up the Shovel
+/2026/01/08/the_day_i_realized_i_wasnt_bad_at_math.html	index	0	The Day I Realized I Wasn’t Bad at Math — I Was Scared of It
+/2026/01/09/how_programming_forced_me_to_relearn_math.html	index	0	How Programming Forced Me to Relearn the Math I Avoided
+/2026/01/09/learning-leadership.html	index	0	Leadership Principles: Learning, Ownership, and Responsibility
+/2026/01/10/question-evidence.html	index	0	Once You Notice the Shift, It’s Hard to Unsee
+/2026/01/10/what_i_wish_someone_told_me_in_junior_high.html	index	0	What I Wish Someone Told Me in Junior High About Learning
+/2026/01/11/what_overcoming_fear_of_math_taught_me_about_leadership.html	index	0	What Overcoming My Fear of Math Taught Me About Leadership
+/2026/01/12/the_truth_about_not_having_a_cs_degree.html	index	0	The Truth About Not Having a Computer Science Degree
+/2026/01/13/why_gatekeeping_in_tech_is_nonsense.html	index	0	Why Gatekeeping in Tech Is Nonsense
+/2026/01/14/your_first_attempt_will_always_be_bad.html	index	0	Your First Attempt Will Always Be Bad — That’s the Point
+/2026/01/16/why_hard_work_isnt_enough.html	index	0	Why Hard Work Isn’t Enough — You Need Direction
+/2026/01/17/how_insecurity_pretends_to_be_logic.html	index	0	How Insecurity Pretends to Be Logic
+/2026/01/18/the_hidden_cost_of_thinking_youre_behind.html	index	0	The Hidden Cost of Thinking You’re “Behind”
+/2026/01/19/why_your_brain_turns_big_problems_into_panic.html	index	0	Why Your Brain Turns Big Problems Into Panic
+/2026/01/20/the_myth_of_the_overnight_expert.html	index	0	The Myth of the Overnight Expert
+/2026/01/21/leadership-pressure.html	index	0	Notice Periods, Risk, and the Leadership Myth We Don’t Want to Examine
+/2026/01/21/why_you_shouldnt_trust_your_first_reaction.html	index	0	Why You Shouldn’t Trust Your First Reaction to Hard Things
+/2026/01/22/why_expertise_feels_like_magic.html	index	0	Why Expertise Feels Like Magic (But Isn't)
+/2026/01/23/the_psychology_of_being_a_beginner_again.html	index	0	The Psychology of Being a Beginner Again
+/2026/01/24/why_adults_learn_faster_than_kids.html	index	0	Why Adults Learn Faster Than Kids (But Feel Slower)
+/2026/01/25/why_your_future_self_is_smarter_than_you_think.html	index	0	Why Your Future Self Is Smarter Than You Think
+/2026/01/26/the_most_dangerous_skill_you_can_lose_as_an_adult.html	index	0	The Most Dangerous Skill You Can Lose as an Adult
+/2026/01/27/personalization.html	index	0	Why Personalization Is Failing — and What Actually Scales
+/2026/01/27/the_secret_advantage_of_starting_late.html	index	0	The Secret Advantage of Starting Late
+/2026/01/28/why_you_are_closer_than_you_think.html	index	0	Why You’re Closer Than You Think
+/2026/01/29/why_you_cant_see_your_own_progress.html	index	0	Why You Can’t See Your Own Progress (And Why That Matters)
+/2026/01/30/why_most_people_never_reach_their_potential.html	index	0	Why Most People Never Reach Their Potential (And How to Avoid Their Trap)
+/2026/01/31/why_one_year_of_focus_can_change_everything.html	index	0	Why Most People Underestimate What 1 Year of Focus Can Do
+/2026/02/01/ai-cant-do.html	index	0	When AI Fails, It’s Usually a Management Problem
+/2026/02/02/why_motivation_fails_and_what_works_instead.html	index	0	Why Motivation Fails (And What Actually Works Instead)
+/2026/02/03/why_you_dont_need_talent_to_become_great.html	index	0	Why You Don’t Need Talent to Become Great
+/2026/02/04/why_people_stop_before_they_get_good.html	index	0	Why Most People Stop Right Before They Get Good
+/2026/02/05/why_being_bad_is_important.html	index	0	Why Being Bad at Something Is the Most Important Step
+/2026/02/06/timeback.html	index	0	Unlimited PTO and the Myth of Time Back
+/2026/02/06/why_expertise_is_repetition_you_didnt_see.html	index	0	Why Expertise Is Just the Repetition You Didn't See
+/2026/02/07/why_you_dont_need_the_whole_path.html	index	0	Why You Don’t Need to Know the Whole Path Before You Start
+/2026/02/08/why_you_are_not_behind.html	index	0	Why You’re Not Behind — You’re on Your Own Timeline
+/2026/02/09/nothing_is_too_hard_you_just_havent_learned_it_yet.html	index	0	Why Nothing Is Too Hard — You Just Haven’t Learned It Yet
+/2026/02/10/why_difficulty_is_discomfort.html	index	0	Why Difficulty Is Just Discomfort in Disguise
+/2026/02/11/why_boring_things_cause_failure.html	index	0	Why You Don’t Fail at Hard Things — You Fail at Boring Things
+/2026/02/12/why_mastery_is_doing_the_same_thing_differently.html	index	0	Why Mastery Is Just Doing the Same Thing Differently
+/2026/02/13/why_fear_of_looking_stupid_holds_you_back.html	index	0	Why Fear of Looking Stupid Holds People Back More Than Anything
+/2026/02/14/why_most_people_never_start.html	index	0	Why Most People Never Start (And How to Make Sure You Do)
+/2026/02/15/why_skill_is_time_plus_honesty.html	index	0	Why Skill Is Just Time + Honesty
+/2026/02/16/why_the_first_step_feels_impossible.html	index	0	Why The First Step Feels Impossible (But Isn't)
+/2026/02/17/why_youre_not_bad_at_learning_you_are_bad_at_starting_over.html	index	0	Why You’re Not Bad at Learning — You’re Bad at Starting Over
+/2026/02/18/why_you_lack_discipline_energy_management.html	index	0	Why You're Not Lacking Discipline — You're Lacking Energy Management
+/2026/02/20/why_consistency_beats_intensity.html	index	0	Why Consistency Beats Intensity Every Single Time
+/2026/07/12/Requirements-Disagreement.html	index	0	When Disagreement Doesn't Mean Ambiguity
+/404.html	index	0	Not Found
+/about/index.html	index	0	About
+/blog/index.html	index	0	Writing
+/contact/index.html	index	0	Contact
+/echelon-systems/index.html	index	0	Work
+/index.html	index	0	Kevin M. Miller
+/speaker-bio.html	index	0	Speaker Bio
+/talks.html	index	0	Speaking

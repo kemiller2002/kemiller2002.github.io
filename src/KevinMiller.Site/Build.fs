@@ -149,8 +149,47 @@ module SiteBuild =
             if Set.contains outputPath legacyRoutes then
                 writeText outputRoot outputPath (Rendering.unpublishedLegacy post))
 
+    /// Where `dotnet publish src/KevinMiller.Site.Wasm -c Release` places the
+    /// .NET WebAssembly runtime and the F# search engine.
+    let frameworkDirectory root =
+        Path.Combine(root, "src", "KevinMiller.Site.Wasm", "bin", "Release", "net10.0", "publish", "wwwroot", "_framework")
+
+    /// Inputs that are restored or published rather than committed. A build
+    /// without them would silently ship a site without its presentation or
+    /// its search engine, so their absence is an error.
+    let missingInputs root =
+        let vendored =
+            match File.Exists(Path.Combine(root, Vendor.lockFileName)) with
+            | false -> [ Vendor.lockFileName ]
+            | true ->
+                match Vendor.parse (File.ReadAllText(Path.Combine(root, Vendor.lockFileName))) with
+                | Error errors -> errors
+                | Ok lock ->
+                    Vendor.placedFiles lock
+                    |> List.filter (fun file -> file.StartsWith("vendor/site/", StringComparison.Ordinal))
+                    |> List.filter (fun file -> not (File.Exists(Path.Combine(root, file))))
+                    |> List.map (fun file -> $"{file} (run `restore`)")
+
+        let framework =
+            if File.Exists(Path.Combine(frameworkDirectory root, "dotnet.js")) then
+                []
+            else
+                [ "the published WebAssembly engine (run `dotnet publish src/KevinMiller.Site.Wasm -c Release`)" ]
+
+        vendored @ framework
+
     let build root outputRoot =
         let analysis = analyze root
+
+        let inputFindings =
+            missingInputs root
+            |> List.map (fun missing ->
+                { Code = "BUILD-INPUT"
+                  Severity = FindingSeverity.Error
+                  SourcePath = root
+                  Message = $"Required build input is missing: {missing}." })
+
+        let analysis = { analysis with Findings = analysis.Findings @ inputFindings }
 
         let hasErrors =
             analysis.Findings
@@ -170,6 +209,8 @@ module SiteBuild =
 
             writeText outputRoot "index.html" (Rendering.home published)
             writeText outputRoot (Path.Combine("blog", "index.html")) (Rendering.archive published)
+            writeText outputRoot (Path.Combine("search", "index.html")) (Rendering.search published)
+            writeText outputRoot (Path.Combine("search", "index.json")) (KevinMiller.Site.Search.SearchIndexCodec.encode (Articles.searchIndex published))
             writeText outputRoot (Path.Combine("about", "index.html")) (Rendering.about ())
             writeText outputRoot (Path.Combine("contact", "index.html")) (Rendering.contact ())
             writeText outputRoot "talks.html" (Rendering.speaking ())
@@ -179,14 +220,16 @@ module SiteBuild =
             renderPublishedPosts outputRoot analysis.Posts
             renderHistoricallyPublishedDraftPlaceholders root outputRoot analysis.Posts
             writeText outputRoot "feed.xml" (Syndication.atomFeed published)
+            writeText outputRoot "rss.xml" (Syndication.rssFeed published)
             writeText outputRoot "sitemap.xml" (Syndication.sitemap published)
+            writeText outputRoot "robots.txt" "User-agent: *\nAllow: /\n\nSitemap: https://kevinmmiller.us/sitemap.xml\n"
             writeText outputRoot "CNAME" "kevinmmiller.us\n"
 
-            let staticAssets = Path.Combine(root, "site-src", "assets")
-            copyDirectory staticAssets outputRoot Set.empty
-
-            let formaAssets = Path.Combine(root, "assets", "forma")
-            let formaDestination = Path.Combine(outputRoot, "assets", "forma")
-            copyDirectory formaAssets formaDestination Set.empty
+            // Site-owned static files, then the site's boot module, then the
+            // verified Echelon release assets, then the published engine.
+            copyDirectory (Path.Combine(root, "site-src", "assets")) outputRoot Set.empty
+            copyDirectory (Path.Combine(root, "site-src", "app")) (Path.Combine(outputRoot, "app")) Set.empty
+            copyDirectory (Path.Combine(root, "vendor", "site")) outputRoot Set.empty
+            copyDirectory (frameworkDirectory root) (Path.Combine(outputRoot, "app", "wasm", "_framework")) Set.empty
 
             Ok analysis

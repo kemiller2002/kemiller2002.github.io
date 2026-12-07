@@ -15,9 +15,11 @@ Complete and deploy the governed redesign of kevinmmiller.us from PR #10.
 
 The application/site generator is F#.
 
-Forma owns presentation. Ordo governs engineering structure. Praxis governs work
-and evidence. Limen is intentionally not used because there is no browser-side
-application state.
+Forma (with the Echelon theme) owns screen presentation. Folio owns article and
+print composition. Limen is the browser kernel for `/search/` only, where the F#
+search engine runs as .NET WebAssembly. Ordo governs engineering structure.
+Praxis governs work and evidence. Knockout is not used anywhere; `verify-site`
+fails if it returns.
 
 See `context/ARCHITECTURE.md` for the full boundary map.
 
@@ -25,8 +27,11 @@ See `context/ARCHITECTURE.md` for the full boundary map.
 
 - Do not restore `build.mjs`, the old local design system, or committed generated
   `docs/` output.
-- Do not copy Forma component CSS into the site.
-- `forma.lock` is authoritative for the presentation asset.
+- Do not copy Forma, Folio or Limen code or CSS into the site, and add no site
+  CSS; extend the component instead.
+- `echelon.lock.json` is authoritative for every Echelon component artifact.
+- Only `/search/` may run script; every other page stays static HTML.
+- `migration/content-baseline.tsv` is the content-preservation baseline.
 - `migration/legacy-html-routes.txt` is the historical-route compatibility
   baseline.
 - Drafts must never enter publishable artifacts, the archive, feed, sitemap, or

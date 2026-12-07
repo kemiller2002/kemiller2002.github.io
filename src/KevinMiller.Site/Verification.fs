@@ -65,12 +65,16 @@ module Verification =
                 Directory.Delete(tempRoot, true)
 
 
-    let private normalizeRelativePath (path: string) =
-        path.Replace('\\', '/')
+    // ---------------------------------------------------------------------
+    // Generated-site verification. Each gate is a pure function from what is
+    // on disk to the findings it proves; verifyGeneratedSite concatenates them.
+    // ---------------------------------------------------------------------
 
     let private requiredStaticOutputs =
         [ "index.html"
           "blog/index.html"
+          "search/index.html"
+          "search/index.json"
           "about/index.html"
           "contact/index.html"
           "echelon-systems/index.html"
@@ -78,23 +82,42 @@ module Verification =
           "speaker-bio.html"
           "404.html"
           "feed.xml"
+          "rss.xml"
           "sitemap.xml"
-          "CNAME" ]
+          "robots.txt"
+          "favicon.svg"
+          "CNAME"
+          "app/search.js"
+          "app/wasm/_framework/dotnet.js" ]
+
+    let private coreShellPages =
+        set
+            [ "index.html"
+              "blog/index.html"
+              "search/index.html"
+              "about/index.html"
+              "contact/index.html"
+              "echelon-systems/index.html"
+              "talks.html"
+              "speaker-bio.html"
+              "404.html" ]
+
+    /// The one page allowed to boot JavaScript and WebAssembly.
+    [<Literal>]
+    let InteractivePage = "search/index.html"
 
     let private rootedReferencePattern =
         Regex("""(?i)(?:href|src)\s*=\s*["'](?<url>/[^"']*)["']""", RegexOptions.Compiled)
 
-    let private headingPattern =
-        Regex("""(?i)<h(?<level>[1-6])\b""", RegexOptions.Compiled)
+    let private h1Pattern = Regex("""(?i)<h1\b""", RegexOptions.Compiled)
 
     let private bodyStartsWithSkipLinkPattern =
-        Regex(
-            """(?is)<body\b[^>]*>\s*<a\b[^>]*class=["'][^"']*\bef-skip-link\b[^"']*["']""",
-            RegexOptions.Compiled
-        )
+        Regex("""(?is)<body\b[^>]*>\s*<a\b[^>]*class=["'][^"']*\bforma-skip-link\b[^"']*["']""", RegexOptions.Compiled)
 
-    let private currentPagePattern =
-        Regex("""aria-current=["']page["']""", RegexOptions.Compiled)
+    let private currentPagePattern = Regex("""aria-current=["']page["']""", RegexOptions.Compiled)
+
+    let private executableScriptPattern =
+        Regex("""(?i)<script\b(?![^>]*type=["']application/ld\+json["'])""", RegexOptions.Compiled)
 
     let private referencePath (url: string) =
         if url.StartsWith("//", StringComparison.Ordinal) then
@@ -102,31 +125,83 @@ module Verification =
         else
             let separator = url.IndexOfAny([| '?'; '#' |])
             let rawPath = if separator >= 0 then url.Substring(0, separator) else url
+            if String.IsNullOrWhiteSpace(rawPath) then None else Some rawPath
 
-            if String.IsNullOrWhiteSpace(rawPath) then
-                None
-            else
-                Some rawPath
+    let private normalizeRelativePath = ReleaseGates.normalizeRelativePath
+    let private error = ReleaseGates.error
+    let outputRelativeForPublicPath = ReleaseGates.outputRelativeForPublicPath
 
-    let private outputRelativeForPublicPath (publicPath: string) =
-        let decoded = Uri.UnescapeDataString(publicPath)
-        let trimmed = decoded.TrimStart('/')
+    // --- Outputs ------------------------------------------------------------
 
-        if publicPath = "/" then
-            "index.html"
-        elif publicPath.EndsWith("/", StringComparison.Ordinal) then
-            Path.Combine(trimmed, "index.html") |> normalizeRelativePath
-        else
-            trimmed |> normalizeRelativePath
+    let private missingOutputFindings outputRoot expectedPostOutputs legacyHtmlOutputs =
+        requiredStaticOutputs @ expectedPostOutputs @ legacyHtmlOutputs
+        |> List.distinct
+        |> List.filter (fun relative -> not (File.Exists(Path.Combine(outputRoot, relative))))
+        |> List.map (fun relative ->
+            error
+                "SITE-OUTPUT-MISSING"
+                relative
+                (if List.contains relative legacyHtmlOutputs then
+                     "Legacy published HTML route is missing from the F# replacement output."
+                 else
+                     "Expected generated public artifact is missing."))
+
+    // --- Pages ------------------------------------------------------------
+
+    let private count (pattern: Regex) (html: string) = pattern.Matches(html).Count
+
+    let private pageFindings (postOutputs: Set<string>) (sourcePath: string, html: string) =
+        let isPost = postOutputs.Contains sourcePath
+        let isCore = coreShellPages.Contains sourcePath
+        let isInteractive = sourcePath = InteractivePage
+        let h1s = count h1Pattern html
+
+        [ if isPost && h1s <> 1 then
+              error "SITE-POST-H1" sourcePath $"Post page requires exactly one h1; found {h1s}."
+          if isPost && not (html.Contains("""<link rel="stylesheet" href="/assets/folio/print.css" media="print">""")) then
+              error "SITE-FOLIO-PRINT" sourcePath "Article does not load Folio's print stylesheet for print media."
+          if isPost && not (html.Contains("ef-article") && html.Contains("ef-article-header") && html.Contains("ef-longform")) then
+              error "SITE-FOLIO-RECIPE" sourcePath "Article does not use Folio's article recipe (ef-article, ef-article-header, ef-longform)."
+          if isCore && not (bodyStartsWithSkipLinkPattern.IsMatch html) then
+              error "SITE-SHELL-SKIP" sourcePath "Forma shell requires the skip link to be the first element in body."
+          if isCore && h1s <> 1 then
+              error "SITE-SHELL-H1" sourcePath $"Core page requires exactly one h1; found {h1s}."
+          if isCore && sourcePath <> "404.html" && count currentPagePattern html <> 1 then
+              error "SITE-SHELL-CURRENT" sourcePath "Core page requires exactly one aria-current=page primary destination."
+          if not isInteractive && executableScriptPattern.IsMatch html then
+              error "SITE-STATIC-SCRIPT" sourcePath "Only the search page may run JavaScript; this page must be static HTML."
+          if not isInteractive && (html.Contains("/app/") || html.Contains("forma-all.css")) then
+              error "SITE-STATIC-RUNTIME" sourcePath "A static page references the interactive runtime or the application bundle."
+          if isInteractive && not (html.Contains("""<script type="module" src="/app/search.js"></script>""")) then
+              error "SITE-SEARCH-MODULE" sourcePath "The search page does not boot /app/search.js."
+          if isInteractive && not (html.Contains("data-requires-engine") && html.Contains("<noscript>")) then
+              error "SITE-SEARCH-FALLBACK" sourcePath "The search page must ship inert controls and a no-script fallback."
+          for retired in [ "/custom.css"; "/contact.js"; "/site.css"; "forma-echelon-marketing.css" ] do
+              if html.Contains(retired, StringComparison.OrdinalIgnoreCase) then
+                  error "SITE-LEGACY-ASSET" sourcePath $"Generated HTML still references retired asset '{retired}'." ]
+
+    let private referenceFindings outputRoot (pages: (string * string) list) =
+        pages
+        |> List.collect (fun (sourcePath, html) ->
+            rootedReferencePattern.Matches(html)
+            |> Seq.map (fun matched -> sourcePath, matched.Groups["url"].Value)
+            |> List.ofSeq)
+        |> List.choose (fun (sourcePath, url) -> referencePath url |> Option.map (fun path -> sourcePath, url, path))
+        |> List.distinctBy (fun (_, _, path) -> path)
+        |> List.choose (fun (sourcePath, url, publicPath) ->
+            try
+                let relative = outputRelativeForPublicPath publicPath
+
+                if File.Exists(Path.Combine(outputRoot, relative)) then
+                    None
+                else
+                    Some(error "SITE-LINK-MISSING" sourcePath $"Root-local reference '{url}' resolves to missing generated artifact '{relative}'.")
+            with failure ->
+                Some(error "SITE-LINK-INVALID" sourcePath $"Could not resolve root-local reference '{url}': {failure.Message}"))
 
     let verifyGeneratedSite root outputRoot =
-        let findings = ResizeArray<PublicationFinding>()
-
         if not (Directory.Exists(outputRoot)) then
-            [ { Code = "SITE-OUTPUT"
-                Severity = FindingSeverity.Error
-                SourcePath = outputRoot
-                Message = "Generated site output directory does not exist." } ]
+            [ error "SITE-OUTPUT" outputRoot "Generated site output directory does not exist." ]
         else
             let analysis = SiteBuild.analyze root
 
@@ -135,192 +210,32 @@ module Verification =
                 |> List.filter (fun post -> ValidatedPost.status post = PublicationStatus.Published)
                 |> List.map (ValidatedPost.identity >> SourceIdentity.outputPath >> normalizeRelativePath)
 
-            let legacyRouteManifest =
-                Path.Combine(root, "migration", "legacy-html-routes.txt")
-
             let legacyHtmlOutputs =
-                if File.Exists(legacyRouteManifest) then
-                    File.ReadAllLines(legacyRouteManifest)
+                let manifest = Path.Combine(root, "migration", "legacy-html-routes.txt")
+
+                if File.Exists manifest then
+                    File.ReadAllLines manifest
                     |> Array.map (fun line -> line.Trim())
-                    |> Array.filter (fun line ->
-                        not (String.IsNullOrWhiteSpace(line))
-                        && not (line.StartsWith("#", StringComparison.Ordinal)))
-                    |> Array.toList
+                    |> Array.filter (fun line -> line.Length > 0 && not (line.StartsWith("#", StringComparison.Ordinal)))
+                    |> List.ofArray
                 else
                     []
 
-            let expectedOutputs =
-                requiredStaticOutputs @ expectedPostOutputs @ legacyHtmlOutputs
-                |> Set.ofList
+            let pages =
+                Directory.EnumerateFiles(outputRoot, "*.html", SearchOption.AllDirectories)
+                |> Seq.map (fun path -> Path.GetRelativePath(outputRoot, path) |> normalizeRelativePath, File.ReadAllText path)
+                |> Seq.sortBy fst
+                |> List.ofSeq
 
-            for relative in expectedOutputs do
-                let path = Path.Combine(outputRoot, relative)
-
-                if not (File.Exists(path)) then
-                    findings.Add
-                        { Code = "SITE-OUTPUT-MISSING"
-                          Severity = FindingSeverity.Error
-                          SourcePath = relative
-                          Message =
-                            if List.contains relative legacyHtmlOutputs then
-                                "Legacy published HTML route is missing from the F# replacement output."
-                            else
-                                "Expected generated public artifact is missing." }
-
-            let formaLockPath = Path.Combine(root, "forma.lock")
-            let formaLocked = File.Exists(formaLockPath)
-
-            if formaLocked then
-                let pinnedAsset =
-                    File.ReadAllLines(formaLockPath)
-                    |> Array.tryPick (fun line ->
-                        let prefix = "asset forma-echelon-marketing.css sha256:"
-
-                        if line.StartsWith(prefix, StringComparison.Ordinal) then
-                            Some(line.Substring(prefix.Length).Trim().ToLowerInvariant())
-                        else
-                            None)
-
-                match pinnedAsset with
-                | None ->
-                    findings.Add
-                        { Code = "SITE-FORMA-LOCK"
-                          Severity = FindingSeverity.Error
-                          SourcePath = "forma.lock"
-                          Message = "Forma lock does not contain a checksum for forma-echelon-marketing.css." }
-                | Some expectedHash ->
-                    let installedPath =
-                        Path.Combine(root, "assets", "forma", "forma-echelon-marketing.css")
-
-                    if not (File.Exists(installedPath)) then
-                        findings.Add
-                            { Code = "SITE-FORMA-MISSING"
-                              Severity = FindingSeverity.Error
-                              SourcePath = "assets/forma/forma-echelon-marketing.css"
-                              Message = "Pinned Forma marketing CSS was not installed before site verification." }
-                    else
-                        let actualHash = fileDigest installedPath |> fun value -> value.ToLowerInvariant()
-
-                        if actualHash <> expectedHash then
-                            findings.Add
-                                { Code = "SITE-FORMA-CHECKSUM"
-                                  Severity = FindingSeverity.Error
-                                  SourcePath = "assets/forma/forma-echelon-marketing.css"
-                                  Message =
-                                    $"Installed Forma marketing CSS checksum {actualHash} does not match forma.lock {expectedHash}." }
-
-            let coreShellPages =
-                set
-                    [ "index.html"
-                      "blog/index.html"
-                      "about/index.html"
-                      "contact/index.html"
-                      "echelon-systems/index.html"
-                      "talks.html"
-                      "speaker-bio.html"
-                      "404.html" ]
-
-            let checkedReferences = Collections.Generic.HashSet<string>(StringComparer.Ordinal)
             let postOutputs = Set.ofList expectedPostOutputs
 
-            for htmlPath in Directory.EnumerateFiles(outputRoot, "*.html", SearchOption.AllDirectories) do
-                let html = File.ReadAllText(htmlPath)
-                let sourcePath = Path.GetRelativePath(outputRoot, htmlPath) |> normalizeRelativePath
-
-                // A post's shell supplies its title as the one h1; body headings
-                // are demoted by the Markdown renderer (one-h1 outline).
-                if Set.contains sourcePath postOutputs then
-                    let postH1Count =
-                        headingPattern.Matches(html)
-                        |> Seq.cast<Match>
-                        |> Seq.filter (fun matched -> matched.Groups["level"].Value = "1")
-                        |> Seq.length
-
-                    if postH1Count <> 1 then
-                        findings.Add
-                            { Code = "SITE-POST-H1"
-                              Severity = FindingSeverity.Error
-                              SourcePath = sourcePath
-                              Message = $"Post page requires exactly one h1; found {postH1Count}." }
-
-                if Set.contains sourcePath coreShellPages then
-                    if not (bodyStartsWithSkipLinkPattern.IsMatch(html)) then
-                        findings.Add
-                            { Code = "SITE-SHELL-SKIP"
-                              Severity = FindingSeverity.Error
-                              SourcePath = sourcePath
-                              Message = "Forma shell requires the skip link to be the first element in body." }
-
-                    let h1Count =
-                        headingPattern.Matches(html)
-                        |> Seq.cast<Match>
-                        |> Seq.filter (fun matched -> matched.Groups["level"].Value = "1")
-                        |> Seq.length
-
-                    if h1Count <> 1 then
-                        findings.Add
-                            { Code = "SITE-SHELL-H1"
-                              Severity = FindingSeverity.Error
-                              SourcePath = sourcePath
-                              Message = $"Core page requires exactly one h1; found {h1Count}." }
-
-                    if sourcePath <> "404.html" then
-                        let currentCount = currentPagePattern.Matches(html).Count
-
-                        if currentCount <> 1 then
-                            findings.Add
-                                { Code = "SITE-SHELL-CURRENT"
-                                  Severity = FindingSeverity.Error
-                                  SourcePath = sourcePath
-                                  Message =
-                                    $"Core page requires exactly one aria-current=page primary destination; found {currentCount}." }
-
-                for retired in [ "/custom.css"; "/contact.js" ] do
-                    if html.Contains(retired, StringComparison.OrdinalIgnoreCase) then
-                        findings.Add
-                            { Code = "SITE-LEGACY-ASSET"
-                              Severity = FindingSeverity.Error
-                              SourcePath = sourcePath
-                              Message = $"Generated HTML still references retired asset '{retired}'." }
-
-                for matched in rootedReferencePattern.Matches(html) do
-                    let url = matched.Groups["url"].Value
-
-                    match referencePath url with
-                    | None -> ()
-                    | Some publicPath when checkedReferences.Add(publicPath) ->
-                        try
-                            let relative = outputRelativeForPublicPath publicPath
-                            let target = Path.Combine(outputRoot, relative)
-
-                            if not (File.Exists(target)) then
-                                let isPendingForma =
-                                    publicPath = "/assets/forma/forma-echelon-marketing.css"
-                                    && not formaLocked
-
-                                findings.Add
-                                    { Code =
-                                        if isPendingForma then
-                                            "SITE-FORMA-PENDING"
-                                        else
-                                            "SITE-LINK-MISSING"
-                                      Severity =
-                                        if isPendingForma then
-                                            FindingSeverity.Warning
-                                        else
-                                            FindingSeverity.Error
-                                      SourcePath = sourcePath
-                                      Message =
-                                        if isPendingForma then
-                                            "Forma marketing CSS is not installed yet because forma.lock is not present."
-                                        else
-                                            $"Root-local reference '{url}' resolves to missing generated artifact '{relative}'." }
-                        with error ->
-                            findings.Add
-                                { Code = "SITE-LINK-INVALID"
-                                  Severity = FindingSeverity.Error
-                                  SourcePath = sourcePath
-                                  Message = $"Could not resolve root-local reference '{url}': {error.Message}" }
-                    | Some _ -> ()
-
-            List.ofSeq findings
+            List.concat
+                [ missingOutputFindings outputRoot expectedPostOutputs legacyHtmlOutputs
+                  ReleaseGates.vendorFindings root outputRoot
+                  pages |> List.collect (pageFindings postOutputs)
+                  referenceFindings outputRoot pages
+                  ReleaseGates.moduleFindings outputRoot
+                  ReleaseGates.wasmFindings outputRoot
+                  ReleaseGates.searchIndexFindings outputRoot analysis.Posts
+                  ReleaseGates.contentPreservationFindings root outputRoot
+                  ReleaseGates.forbiddenFrameworkFindings root outputRoot ]

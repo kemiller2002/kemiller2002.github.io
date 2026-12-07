@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The site's browser-side application authority: search state, legal
+       transitions, effect requests and the view projection, behind Limen's
+       JSON boundary. No DOM, no browser API, no JavaScript interop. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Nullable>enable</Nullable>
+    <IsTrimmable>true</IsTrimmable>
+    <OtherFlags>$(OtherFlags) --warnon:1182 --warnaserror:25 --reflectionfree</OtherFlags>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Search.fs" />
+    <Compile Include="Projection.fs" />
+    <Compile Include="Dispatch.fs" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Limen's generated F# contract and guest handshake, restored from the
+         sha256-verified release assets pinned in echelon.lock.json. -->
+    <PackageReference Include="EchelonFoundry.Limen.Contract" Version="0.9.1" />
+    <PackageReference Include="EchelonFoundry.Limen.Guest" Version="0.9.1" />
+    <ProjectReference Include="../KevinMiller.Site.Search/KevinMiller.Site.Search.fsproj" />
+  </ItemGroup>
+</Project>

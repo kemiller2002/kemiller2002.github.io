@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "description": "Pinned Echelon component releases consumed by kevinmmiller.us. Every artifact is a published release asset verified by sha256 before anything is extracted. Restore with: dotnet run --project src/KevinMiller.Site -- restore --root .",
+  "components": [
+    {
+      "name": "forma",
+      "version": "1.3.1",
+      "repository": "kemiller2002/forma",
+      "role": "Screen presentation: semantic HTML patterns, tokens and CSS for every page.",
+      "artifacts": [
+        {
+          "url": "https://github.com/kemiller2002/forma/releases/download/v1.3.1/forma-marketing.css",
+          "sha256": "1a4a99b5db1465e7edb00a33ae3a382a543eccc8ff83bfaf38a71bbf16448eee",
+          "file": "vendor/site/assets/forma/forma-marketing.css"
+        },
+        {
+          "url": "https://github.com/kemiller2002/forma/releases/download/v1.3.1/forma-all.css",
+          "sha256": "6ccb2ac5f431c5db9f1685e0eb4752444e572310643bf4877bdd28b12e2a00eb",
+          "file": "vendor/site/assets/forma/forma-all.css"
+        }
+      ]
+    },
+    {
+      "name": "echelon-theme",
+      "version": "1.1.3",
+      "repository": "kemiller2002/echelon-design-system",
+      "role": "Balanced Charcoal and Bronze brand for Forma: brand CSS, marketing theme, self-hosted fonts.",
+      "artifacts": [
+        {
+          "url": "https://github.com/kemiller2002/echelon-design-system/releases/download/v1.1.3/echelon-foundry-echelon-theme-1.1.3.tgz",
+          "sha256": "997e4154c1560ea26153116ff99fd20519842714d7daecec2d4a494d5c1a0a00",
+          "extract": {
+            "package/dist/echelon.css": "vendor/site/assets/echelon/echelon.css",
+            "package/dist/echelon-marketing.css": "vendor/site/assets/echelon/echelon-marketing.css",
+            "package/dist/echelon-fonts.css": "vendor/site/assets/echelon/echelon-fonts.css",
+            "package/dist/fonts/manrope-latin-wght-normal.woff2": "vendor/site/assets/echelon/fonts/manrope-latin-wght-normal.woff2",
+            "package/dist/fonts/newsreader-latin-wght-normal.woff2": "vendor/site/assets/echelon/fonts/newsreader-latin-wght-normal.woff2",
+            "package/dist/fonts/newsreader-latin-wght-italic.woff2": "vendor/site/assets/echelon/fonts/newsreader-latin-wght-italic.woff2",
+            "package/dist/fonts/ibm-plex-mono-latin-400-normal.woff2": "vendor/site/assets/echelon/fonts/ibm-plex-mono-latin-400-normal.woff2",
+            "package/dist/fonts/ibm-plex-mono-latin-500-normal.woff2": "vendor/site/assets/echelon/fonts/ibm-plex-mono-latin-500-normal.woff2",
+            "package/dist/fonts/licenses/manrope-OFL.txt": "vendor/site/assets/echelon/fonts/licenses/manrope-OFL.txt",
+            "package/dist/fonts/licenses/newsreader-OFL.txt": "vendor/site/assets/echelon/fonts/licenses/newsreader-OFL.txt",
+            "package/dist/fonts/licenses/ibm-plex-mono-OFL.txt": "vendor/site/assets/echelon/fonts/licenses/ibm-plex-mono-OFL.txt"
+          }
+        }
+      ]
+    },
+    {
+      "name": "folio",
+      "version": "0.4.3",
+      "repository": "kemiller2002/folio",
+      "role": "Article composition recipes and print presentation (print.css, loaded for print media).",
+      "artifacts": [
+        {
+          "url": "https://github.com/kemiller2002/folio/releases/download/v0.4.3/echelon-foundry-print-components-0.4.3.tgz",
+          "sha256": "e5a30bce399602bc9b7f3d8f9940bf7297f9b7ddbbca09825f35bc3aad279518",
+          "extract": {
+            "package/src/styles/print.css": "vendor/site/assets/folio/print.css",
+            "package/LICENSE": "vendor/site/assets/folio/LICENSE"
+          }
+        }
+      ]
+    },
+    {
+      "name": "limen",
+      "version": "0.9.1",
+      "repository": "kemiller2002/limen",
+      "role": "Browser kernel (DOM bindings, HTTP and navigation effects) and the F# guest contract for the WebAssembly search engine.",
+      "artifacts": [
+        {
+          "url": "https://registry.npmjs.org/@echelon-foundry/limen/-/limen-0.9.1.tgz",
+          "sha256": "a7dd300577a145ff56bfa2d8ebae21e864c00b1409e701ebb3704cc367d4ddc8",
+          "extract": {
+            "package/dist/kernel/browser-kernel.js": "vendor/site/app/limen/kernel/browser-kernel.js",
+            "package/dist/kernel/binding-policy.js": "vendor/site/app/limen/kernel/binding-policy.js",
+            "package/dist/kernel/handshake.js": "vendor/site/app/limen/kernel/handshake.js",
+            "package/dist/kernel/diagnostics.js": "vendor/site/app/limen/kernel/diagnostics.js",
+            "package/dist/protocol.js": "vendor/site/app/limen/protocol.js",
+            "package/dist/generated/core.js": "vendor/site/app/limen/generated/core.js",
+            "package/dist/generated/core.codec.js": "vendor/site/app/limen/generated/core.codec.js",
+            "package/dist/generated/core.handshake.codec.js": "vendor/site/app/limen/generated/core.handshake.codec.js",
+            "package/LICENSE": "vendor/site/app/limen/LICENSE"
+          }
+        },
+        {
+          "url": "https://github.com/kemiller2002/limen/releases/download/v0.9.1/EchelonFoundry.Limen.Contract.0.9.1.nupkg",
+          "sha256": "4d30d6e563b57163ff53a85a56537b924bbe757ae9b4e5ee36487d70613a73d2",
+          "file": "vendor/nuget/EchelonFoundry.Limen.Contract.0.9.1.nupkg"
+        },
+        {
+          "url": "https://github.com/kemiller2002/limen/releases/download/v0.9.1/EchelonFoundry.Limen.Guest.0.9.1.nupkg",
+          "sha256": "58c3b32abc4ff8b0944c5c447ae74f0f971ec2885374dd5f8482acc4fa26993f",
+          "file": "vendor/nuget/EchelonFoundry.Limen.Guest.0.9.1.nupkg"
+        }
+      ]
+    }
+  ]
+}

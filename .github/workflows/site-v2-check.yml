@@ -4,13 +4,16 @@ on:
   push:
     branches:
       - feature/kmm-site-001-redesign
+      - claude/**
     paths:
       - src/**
       - tests/**
       - site-src/posts/**
       - KevinMiller.Site.slnx
-      - forma.lock
-      - site-src/assets/site.css
+      - echelon.lock.json
+      - nuget.config
+      - site-src/**
+      - migration/**
       - .github/workflows/site-v2-check.yml
   pull_request:
     branches:
@@ -20,8 +23,10 @@ on:
       - tests/**
       - site-src/posts/**
       - KevinMiller.Site.slnx
-      - forma.lock
-      - site-src/assets/site.css
+      - echelon.lock.json
+      - nuget.config
+      - site-src/**
+      - migration/**
       - .github/workflows/site-v2-check.yml
   workflow_dispatch:
 
@@ -46,15 +51,16 @@ jobs:
         with:
           dotnet-version: 10.0.x
 
-      - name: Install pinned Forma presentation
-        uses: kemiller2002/forma/actions/install-presentation@v0.3.0
-        with:
-          lock: forma.lock
+      # Forma, the Echelon theme, Folio and Limen are pinned release assets in
+      # echelon.lock.json. Nothing is written unless its sha256 matches.
+      - name: Restore pinned Echelon components (sha256-verified)
+        run: dotnet run --project src/KevinMiller.Site/KevinMiller.Site.fsproj --configuration Release -- restore --root .
 
-      - name: Check personal-site CSS boundary
-        uses: kemiller2002/forma/actions/check-site-css@v0.3.0
-        with:
-          files: site-src/assets/site.css
+      - name: Install the .NET WebAssembly build tools
+        run: dotnet workload install wasm-tools
+
+      - name: Publish the F# search engine to WebAssembly
+        run: dotnet publish src/KevinMiller.Site.Wasm/KevinMiller.Site.Wasm.csproj --configuration Release
 
       - name: Build F# publishing system
         run: dotnet build KevinMiller.Site.slnx --configuration Release
@@ -71,6 +77,10 @@ jobs:
       - name: Generate static site
         run: dotnet run --project src/KevinMiller.Site/KevinMiller.Site.fsproj --configuration Release --no-build -- build --root . --out dist-v2
 
+      # Includes the forbidden-framework gate (Knockout must not return in
+      # source, manifests, vendored files or output), pinned-asset integrity,
+      # Folio print wiring, WebAssembly wiring, module resolution, the search
+      # index and the pre-migration content baseline.
       - name: Verify generated site
         run: dotnet run --project src/KevinMiller.Site/KevinMiller.Site.fsproj --configuration Release --no-build -- verify-site --root . --out dist-v2
 
@@ -125,11 +135,11 @@ jobs:
           cat /tmp/kevin-site.log
           exit 1
 
-      - name: Verify responsive and accessible browser behavior
+      - name: Verify responsive, accessible and functional browser behavior
         working-directory: tests/browser
         env:
           SITE_BASE_URL: http://127.0.0.1:4001
-        run: npx playwright test site.spec.mjs --workers=1 --reporter=line
+        run: npx playwright test site.spec.mjs echelon.spec.mjs --workers=1 --reporter=line
 
   # visual-engineering/UI-LAYOUT-INTERACTION@1.0.0 conformance (issue #18):
   # every route at 320/390/768/1280 and 200% text, every declared action and

@@ -9,14 +9,19 @@ const pages = [
   "/talks.html",
   "/about/",
   "/contact/",
+  "/search/",
   "/2026/02/01/ai-cant-do.html",
+  "/2026/07/12/Requirements-Disagreement.html",
 ];
 const widths = [1280, 768, 390, 320];
 const wcag = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
 async function open(page, path, width, height = 900) {
   await page.setViewportSize({ width, height });
-  await page.goto(base + path, { waitUntil: "domcontentloaded" });
+  // "load", not DOMContentLoaded: a page with no scripts can fire
+  // DOMContentLoaded before its stylesheets apply, and layout is only
+  // meaningful once they have (rendering itself is blocked until then).
+  await page.goto(base + path, { waitUntil: "load" });
 }
 
 async function overflow(page) {
@@ -46,7 +51,7 @@ for (const path of pages) {
 test("primary navigation keeps usable touch targets on narrow screens", async ({ page }) => {
   for (const width of [390, 320]) {
     await open(page, "/", width);
-    const links = page.locator(".ef-site-nav__link, .ef-site-header__brand, .ef-button");
+    const links = page.locator(".forma-site-nav__link, .forma-site-header__brand, .forma-button");
     const count = await links.count();
     expect(count).toBeGreaterThan(5);
 
@@ -63,7 +68,7 @@ test("primary navigation keeps usable touch targets on narrow screens", async ({
 test("skip link is first, becomes visible, and moves focus to main", async ({ page }) => {
   await open(page, "/", 1280);
   await page.keyboard.press("Tab");
-  const skip = page.locator(".ef-skip-link");
+  const skip = page.locator(".forma-skip-link");
   await expect(skip).toBeFocused();
   const box = await skip.boundingBox();
   expect(box.y).toBeGreaterThanOrEqual(0);
@@ -78,10 +83,13 @@ test("keyboard focus remains visibly delineated", async ({ page }) => {
     await page.keyboard.press("Tab");
     const state = await page.evaluate(() => {
       const element = document.activeElement;
-      const style = getComputedStyle(element);
+      // Forma draws a card link's focus ring on the whole card it stretches
+      // over (.forma-card:has(.forma-card__link:focus-visible)).
+      const ringed = element.matches(".forma-card__link") ? element.closest(".forma-card") ?? element : element;
+      const style = getComputedStyle(ringed);
       return {
         body: element === document.body,
-        skip: element.matches(".ef-skip-link"),
+        skip: element.matches(".forma-skip-link"),
         outlineStyle: style.outlineStyle,
         outlineWidth: parseFloat(style.outlineWidth),
       };
@@ -111,7 +119,7 @@ test("200% text and WCAG text spacing do not create horizontal overflow", async 
 test("reduced motion removes primary-action movement", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await open(page, "/", 1280);
-  const button = page.locator('.ef-hero .ef-button[data-ef-variant="primary"]');
+  const button = page.locator('.forma-hero .forma-button[data-forma-variant="primary"]');
   await button.hover();
   const state = await button.evaluate((element) => ({
     duration: getComputedStyle(element).transitionDuration,
@@ -126,7 +134,7 @@ test("reduced motion removes primary-action movement", async ({ page }) => {
 test("forced colors preserve visible boundaries", async ({ page }) => {
   await page.emulateMedia({ forcedColors: "active" });
   await open(page, "/", 1280);
-  for (const selector of ['.ef-hero .ef-button[data-ef-variant="primary"]', ".ef-site-footer"]) {
+  for (const selector of ['.forma-hero .forma-button[data-forma-variant="primary"]', ".forma-site-footer"]) {
     const border = await page.locator(selector).first().evaluate(
       (element) => getComputedStyle(element).borderTopStyle,
     );
@@ -137,7 +145,7 @@ test("forced colors preserve visible boundaries", async ({ page }) => {
 test("print output removes site navigation", async ({ page }) => {
   await page.emulateMedia({ media: "print" });
   await open(page, "/", 1280);
-  expect(await page.locator(".ef-site-nav").evaluate((element) => getComputedStyle(element).display)).toBe("none");
+  expect(await page.locator(".forma-site-nav").evaluate((element) => getComputedStyle(element).display)).toBe("none");
 });
 
 test("core navigation remains useful with JavaScript disabled", async ({ browser }) => {

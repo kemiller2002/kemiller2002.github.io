@@ -4,7 +4,7 @@
   "repository": "kevin-miller-site",
   "actor": "anthropic/claude-code",
   "startedAt": "2026-09-29T09:27:07.297Z",
-  "updatedAt": "2026-10-13T23:51:45.000Z",
+  "updatedAt": "2026-12-07T17:03:02Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -443,6 +443,17 @@
       },
       "completedAt": "2026-10-13T23:51:45.000Z",
       "conclusion": "site-ui; ambiguous index names, duplicate post h1, code-block overflow and a malformed legacy pre fixed at source; 510/510 conformance tests pass locally and in CI (PR #19 site-v2-check ui-conformance job 115596659539, evidence artifact at head 55c2a4f); content debt recorded in backlog"
+    },
+    {
+      "id": "KMM-SITE-020",
+      "type": "task",
+      "state": "active",
+      "semanticState": "active",
+      "evidence": [],
+      "updatedAt": "2026-12-07T17:03:02Z",
+      "telemetryExecutionIds": [
+        "EXE-20261207T170302620Z-324648d3"
+      ]
     }
   ]
 }

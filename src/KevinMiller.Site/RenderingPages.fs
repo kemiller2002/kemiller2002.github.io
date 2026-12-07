@@ -7,22 +7,23 @@ module RenderingPages =
 
     let about () =
         let content =
-            """<section class="ef-hero" aria-labelledby="about-title">
-  <div class="ef-hero__content">
-    <p class="ef-eyebrow">About</p>
-    <h1 class="ef-hero__title" id="about-title">I build and diagnose software systems where context matters.</h1>
-    <p class="ef-lead">My work combines engineering leadership, architecture, diagnostics, modernization, AI, security, and evidence-based decision-making.</p>
+            """<section class="forma-hero" aria-labelledby="about-title">
+  <div class="forma-hero__content">
+    <p class="forma-eyebrow">Kevin M. Miller</p>
+    <h1 class="forma-hero__title" id="about-title">About</h1>
+    <p class="forma-statement">I build and diagnose software systems where context matters.</p>
+    <p class="forma-lead">My work combines engineering leadership, architecture, diagnostics, modernization, AI, security, and evidence-based decision-making.</p>
   </div>
 </section>
 
-<section class="ef-section" aria-labelledby="about-work-title">
-  <header class="ef-section-heading">
-    <div class="ef-section-heading__text">
-      <p class="ef-eyebrow">Practice</p>
+<section class="forma-section" aria-labelledby="about-work-title">
+  <header class="forma-section-heading">
+    <div class="forma-section-heading__text">
+      <p class="forma-eyebrow">Practice</p>
       <h2 id="about-work-title">The recurring problem is not technology. It is understanding the system well enough to change it safely.</h2>
     </div>
   </header>
-  <div class="ef-prose">
+  <div class="forma-prose">
     <p>Over more than 25 years, I have led engineering organizations, modernized enterprise platforms, built cloud and AI systems, and worked through environments where legacy software, organizational incentives, security constraints, and incomplete evidence all interact.</p>
     <p>I approach difficult technical work diagnostically rather than ideologically. The first job is to establish what is actually happening, which assumptions are doing hidden work, what evidence supports the current explanation, and which decisions remain reversible.</p>
     <p>That approach now shows up through Echelon Foundry and the systems around it: Ordo for explicit state and legal transitions, Praxis for governed work and evidence, Forma for presentation, Limen for browser boundaries, and related assurance and diagnostic systems.</p>
@@ -30,17 +31,17 @@ module RenderingPages =
   </div>
 </section>
 
-<section class="ef-section" aria-labelledby="about-pattern-title">
-  <header class="ef-section-heading">
-    <div class="ef-section-heading__text">
-      <p class="ef-eyebrow">Operating pattern</p>
+<section class="forma-section" aria-labelledby="about-pattern-title">
+  <header class="forma-section-heading">
+    <div class="forma-section-heading__text">
+      <p class="forma-eyebrow">Operating pattern</p>
       <h2 id="about-pattern-title">Evidence first. Explicit constraints. Reversible moves when uncertainty is high.</h2>
     </div>
   </header>
-  <ol class="ef-index" aria-label="How I work">
-    <li class="ef-index__item"><p class="ef-index__marker">01</p><div class="ef-index__heading"><p class="ef-eyebrow">Diagnose</p><h3 class="ef-index__title">Separate symptoms from mechanisms</h3></div><p class="ef-index__summary">Collect enough evidence to explain why the system behaves as it does before prescribing a rewrite, reorg, or new tool.</p><a class="ef-index__link" href="/blog/">Writing</a></li>
-    <li class="ef-index__item"><p class="ef-index__marker">02</p><div class="ef-index__heading"><p class="ef-eyebrow">Constrain</p><h3 class="ef-index__title">Make legal behavior explicit</h3></div><p class="ef-index__summary">Use state, types, boundaries, and governance to eliminate failure modes rather than relying on people to remember rules.</p><a class="ef-index__link" href="/echelon-systems/">Work</a></li>
-    <li class="ef-index__item"><p class="ef-index__marker">03</p><div class="ef-index__heading"><p class="ef-eyebrow">Verify</p><h3 class="ef-index__title">Make important claims inspectable</h3></div><p class="ef-index__summary">Treat tests, provenance, diagnostics, and communication as evidence about the system, not ceremonial paperwork around it.</p><a class="ef-index__link" href="/contact/">Contact</a></li>
+  <ol class="forma-index" aria-label="How I work">
+    <li class="forma-index__item"><p class="forma-index__marker">01</p><div class="forma-index__heading"><p class="forma-eyebrow">Diagnose</p><h3 class="forma-index__title">Separate symptoms from mechanisms</h3></div><p class="forma-index__summary">Collect enough evidence to explain why the system behaves as it does before prescribing a rewrite, reorg, or new tool.</p><a class="forma-index__link" href="/blog/">Writing</a></li>
+    <li class="forma-index__item"><p class="forma-index__marker">02</p><div class="forma-index__heading"><p class="forma-eyebrow">Constrain</p><h3 class="forma-index__title">Make legal behavior explicit</h3></div><p class="forma-index__summary">Use state, types, boundaries, and governance to eliminate failure modes rather than relying on people to remember rules.</p><a class="forma-index__link" href="/echelon-systems/">Work</a></li>
+    <li class="forma-index__item"><p class="forma-index__marker">03</p><div class="forma-index__heading"><p class="forma-eyebrow">Verify</p><h3 class="forma-index__title">Make important claims inspectable</h3></div><p class="forma-index__summary">Treat tests, provenance, diagnostics, and communication as evidence about the system, not ceremonial paperwork around it.</p><a class="forma-index__link" href="/contact/">Contact</a></li>
   </ol>
 </section>"""
 
@@ -48,25 +49,26 @@ module RenderingPages =
 
     let contact () =
         let content =
-            """<section class="ef-hero" aria-labelledby="contact-title">
-  <div class="ef-hero__content">
-    <p class="ef-eyebrow">Contact</p>
-    <h1 class="ef-hero__title" id="contact-title">Bring me the version of the problem people are avoiding.</h1>
-    <p class="ef-lead">For consulting, technical collaboration, speaking, or a difficult system that needs a second set of eyes, use one of the direct paths below.</p>
+            """<section class="forma-hero" aria-labelledby="contact-title">
+  <div class="forma-hero__content">
+    <p class="forma-eyebrow">Kevin M. Miller</p>
+    <h1 class="forma-hero__title" id="contact-title">Contact</h1>
+    <p class="forma-statement">Bring me the version of the problem people are avoiding.</p>
+    <p class="forma-lead">For consulting, technical collaboration, speaking, or a difficult system that needs a second set of eyes, use one of the direct paths below.</p>
   </div>
 </section>
 
-<section class="ef-section" aria-labelledby="contact-paths-title">
-  <header class="ef-section-heading">
-    <div class="ef-section-heading__text">
-      <p class="ef-eyebrow">Contact paths</p>
+<section class="forma-section" aria-labelledby="contact-paths-title">
+  <header class="forma-section-heading">
+    <div class="forma-section-heading__text">
+      <p class="forma-eyebrow">Contact paths</p>
       <h2 id="contact-paths-title">Start with the context that best fits the work.</h2>
     </div>
   </header>
-  <ol class="ef-index" aria-label="Contact options">
-    <li class="ef-index__item"><p class="ef-index__marker">01</p><div class="ef-index__heading"><p class="ef-eyebrow">Consulting</p><h3 class="ef-index__title">Echelon Foundry</h3></div><p class="ef-index__summary">Modernization, diagnostics, AI adoption, architecture, security, and engineering-system work.</p><a class="ef-index__link" href="https://echelonfoundry.com">Echelon Foundry</a></li>
-    <li class="ef-index__item"><p class="ef-index__marker">02</p><div class="ef-index__heading"><p class="ef-eyebrow">Professional</p><h3 class="ef-index__title">LinkedIn</h3></div><p class="ef-index__summary">A direct path for professional introductions, leadership conversations, and speaking inquiries.</p><a class="ef-index__link" href="https://www.linkedin.com/in/kemiller2002" rel="me">LinkedIn</a></li>
-    <li class="ef-index__item"><p class="ef-index__marker">03</p><div class="ef-index__heading"><p class="ef-eyebrow">Engineering</p><h3 class="ef-index__title">GitHub</h3></div><p class="ef-index__summary">Repositories, current engineering systems, open issues, and implementation work.</p><a class="ef-index__link" href="https://github.com/kemiller2002/" rel="me">GitHub</a></li>
+  <ol class="forma-index" aria-label="Contact options">
+    <li class="forma-index__item"><p class="forma-index__marker">01</p><div class="forma-index__heading"><p class="forma-eyebrow">Consulting</p><h3 class="forma-index__title">Echelon Foundry</h3></div><p class="forma-index__summary">Modernization, diagnostics, AI adoption, architecture, security, and engineering-system work.</p><a class="forma-index__link" href="https://echelonfoundry.com">Echelon Foundry</a></li>
+    <li class="forma-index__item"><p class="forma-index__marker">02</p><div class="forma-index__heading"><p class="forma-eyebrow">Professional</p><h3 class="forma-index__title">LinkedIn</h3></div><p class="forma-index__summary">A direct path for professional introductions, leadership conversations, and speaking inquiries.</p><a class="forma-index__link" href="https://www.linkedin.com/in/kemiller2002" rel="me">LinkedIn</a></li>
+    <li class="forma-index__item"><p class="forma-index__marker">03</p><div class="forma-index__heading"><p class="forma-eyebrow">Engineering</p><h3 class="forma-index__title">GitHub</h3></div><p class="forma-index__summary">Repositories, current engineering systems, open issues, and implementation work.</p><a class="forma-index__link" href="https://github.com/kemiller2002/" rel="me">GitHub</a></li>
   </ol>
 </section>"""
 
@@ -84,38 +86,39 @@ module RenderingPages =
 "
 
         let content =
-            $"""<section class="ef-hero" aria-labelledby="speaking-title">
-  <div class="ef-hero__content">
-    <p class="ef-eyebrow">Speaking</p>
-    <h1 class="ef-hero__title" id="speaking-title">Systems, diagnostics, and the judgment required when the easy story is incomplete.</h1>
-    <p class="ef-lead">Talks for engineering conferences, leadership events, and technical teams, grounded in real work across software delivery, architecture, AI, diagnostics, and organizational systems.</p>
-    <div class="ef-actions">
-      <a class="ef-button" data-ef-variant="primary" href="/contact/">Invite Kevin to speak</a>
+            $"""<section class="forma-hero" aria-labelledby="speaking-title">
+  <div class="forma-hero__content">
+    <p class="forma-eyebrow">Talks and workshops</p>
+    <h1 class="forma-hero__title" id="speaking-title">Speaking</h1>
+    <p class="forma-statement">Systems, diagnostics, and the judgment required when the easy story is incomplete.</p>
+    <p class="forma-lead">Talks for engineering conferences, leadership events, and technical teams, grounded in real work across software delivery, architecture, AI, diagnostics, and organizational systems.</p>
+    <div class="forma-actions">
+      <a class="forma-button" data-forma-variant="primary" href="/contact/">Invite Kevin to speak</a>
     </div>
   </div>
 </section>
 
-<section class="ef-section" aria-labelledby="talks-title">
-  <header class="ef-section-heading">
-    <div class="ef-section-heading__text">
-      <p class="ef-eyebrow">Representative talks</p>
+<section class="forma-section" aria-labelledby="talks-title">
+  <header class="forma-section-heading">
+    <div class="forma-section-heading__text">
+      <p class="forma-eyebrow">Representative talks</p>
       <h2 id="talks-title">Sessions can be adapted to the audience and format.</h2>
       <p>The emphasis is practical: how people reason about complex systems, what evidence changes a decision, and how engineering structures can reduce avoidable failure.</p>
     </div>
   </header>
-  <ol class="ef-index" aria-label="Representative talks">
+  <ol class="forma-index" aria-label="Representative talks">
     {talks}
   </ol>
 </section>
 
-<section class="ef-section" aria-labelledby="speaker-bio-title">
-  <header class="ef-section-heading">
-    <div class="ef-section-heading__text">
-      <p class="ef-eyebrow">Speaker bio</p>
+<section class="forma-section" aria-labelledby="speaker-bio-title">
+  <header class="forma-section-heading">
+    <div class="forma-section-heading__text">
+      <p class="forma-eyebrow">Speaker bio</p>
       <h2 id="speaker-bio-title">Engineering leadership informed by systems thinking and cross-domain diagnostics.</h2>
     </div>
   </header>
-  <div class="ef-prose">
+  <div class="forma-prose">
     <p>Kevin M. Miller is an engineering leader, systems strategist, and founder of Echelon Foundry. His work focuses on modernization, explicit system design, diagnostics, AI adoption, security, and technical decision-making under constraint.</p>
     <p>He has led engineering organizations and enterprise platform work for more than 25 years and writes about how systems fail, how teams reason under uncertainty, and how architecture can preserve judgment instead of hiding it.</p>
   </div>
@@ -132,14 +135,14 @@ module RenderingPages =
                 |> String.concat "
 "
 
-            $"""<section class="ef-section" aria-labelledby="{encode title}-title">
-  <header class="ef-section-heading">
-    <div class="ef-section-heading__text">
-      <p class="ef-eyebrow">{encode eyebrow}</p>
+            $"""<section class="forma-section" aria-labelledby="{encode title}-title">
+  <header class="forma-section-heading">
+    <div class="forma-section-heading__text">
+      <p class="forma-eyebrow">{encode eyebrow}</p>
       <h2 id="{encode title}-title">{encode title}</h2>
     </div>
   </header>
-  <ol class="ef-index" aria-label="{encode title}">
+  <ol class="forma-index" aria-label="{encode title}">
     {rendered}
   </ol>
 </section>"""
@@ -184,11 +187,12 @@ module RenderingPages =
                   "Signal", "A structured-assessment pilot built on the same repository operating discipline and evidence model.", "https://github.com/kemiller2002/signal" ]
 
         let content =
-            $"""<section class="ef-hero" aria-labelledby="work-title">
-  <div class="ef-hero__content">
-    <p class="ef-eyebrow">Current work</p>
-    <h1 class="ef-hero__title" id="work-title">A connected engineering ecosystem for making state, authority, evidence, quality, and presentation explicit.</h1>
-    <p class="ef-lead">The point is not a larger toolchain. Each system has a bounded responsibility, and the systems reinforce one another without collapsing those responsibilities into one framework.</p>
+            $"""<section class="forma-hero" aria-labelledby="work-title">
+  <div class="forma-hero__content">
+    <p class="forma-eyebrow">Current work</p>
+    <h1 class="forma-hero__title" id="work-title">Echelon Foundry</h1>
+    <p class="forma-statement">A connected engineering ecosystem for making state, authority, evidence, quality, and presentation explicit.</p>
+    <p class="forma-lead">The point is not a larger toolchain. Each system has a bounded responsibility, and the systems reinforce one another without collapsing those responsibilities into one framework.</p>
   </div>
 </section>
 {foundation}
@@ -196,15 +200,15 @@ module RenderingPages =
 {boundaries}
 {specialized}
 
-<section class="ef-section" aria-labelledby="work-principle-title">
-  <div class="ef-cta">
-    <div class="ef-cta__text">
-      <p class="ef-eyebrow">Echelon Foundry</p>
+<section class="forma-section" aria-labelledby="work-principle-title">
+  <div class="forma-cta">
+    <div class="forma-cta__text">
+      <p class="forma-eyebrow">Echelon Foundry</p>
       <h2 id="work-principle-title">One ecosystem, not a bag of tools.</h2>
       <p>Ordo constrains meaning, Praxis preserves work and evidence, Forma shapes presentation, Limen protects browser boundaries, and the assurance systems test the claims around them.</p>
     </div>
-    <div class="ef-actions">
-      <a class="ef-button" data-ef-variant="primary" href="https://echelonfoundry.com">Explore Echelon Foundry</a>
+    <div class="forma-actions">
+      <a class="forma-button" data-forma-variant="primary" href="https://echelonfoundry.com">Explore Echelon Foundry</a>
     </div>
   </div>
 </section>"""
@@ -214,28 +218,28 @@ module RenderingPages =
 
     let speakerBio () =
         let content =
-            """<section class="ef-hero" aria-labelledby="speaker-bio-title">
-  <div class="ef-hero__content">
-    <p class="ef-eyebrow">Speaker bio</p>
-    <h1 class="ef-hero__title" id="speaker-bio-title">Kevin M. Miller</h1>
-    <p class="ef-lead">Engineering leader, systems strategist, writer, and founder of Echelon Foundry.</p>
+            """<section class="forma-hero" aria-labelledby="speaker-bio-title">
+  <div class="forma-hero__content">
+    <p class="forma-eyebrow">Speaker bio</p>
+    <h1 class="forma-hero__title" id="speaker-bio-title">Kevin M. Miller</h1>
+    <p class="forma-lead">Engineering leader, systems strategist, writer, and founder of Echelon Foundry.</p>
   </div>
 </section>
 
-<section class="ef-section" aria-labelledby="speaker-bio-copy-title">
-  <header class="ef-section-heading">
-    <div class="ef-section-heading__text">
-      <p class="ef-eyebrow">Bio</p>
+<section class="forma-section" aria-labelledby="speaker-bio-copy-title">
+  <header class="forma-section-heading">
+    <div class="forma-section-heading__text">
+      <p class="forma-eyebrow">Bio</p>
       <h2 id="speaker-bio-copy-title">Engineering judgment for systems under constraint</h2>
     </div>
   </header>
-  <div class="ef-prose">
+  <div class="forma-prose">
     <p>Kevin M. Miller has spent more than 25 years building, modernizing, diagnosing, and leading software systems. His work spans engineering leadership, architecture, delivery systems, AI adoption, security, diagnostics, and technical decision-making.</p>
     <p>He is the founder of Echelon Foundry, where he develops engineering systems that make state, evidence, authority, and important technical claims explicit enough to inspect. His talks focus on systems thinking, failure patterns, modernization, architecture, AI, and decision-making under uncertainty.</p>
   </div>
-  <div class="ef-actions">
-    <a class="ef-button" data-ef-variant="primary" href="/talks.html">View talks</a>
-    <a class="ef-button" href="/contact/">Speaking inquiries</a>
+  <div class="forma-actions">
+    <a class="forma-button" data-forma-variant="primary" href="/talks.html">View talks</a>
+    <a class="forma-button" href="/contact/">Speaking inquiries</a>
   </div>
 </section>"""
 
@@ -243,14 +247,14 @@ module RenderingPages =
 
     let notFound () =
         let content =
-            """<section class="ef-hero" aria-labelledby="not-found-title">
-  <div class="ef-hero__content">
-    <p class="ef-eyebrow">404</p>
-    <h1 class="ef-hero__title" id="not-found-title">That page is not here.</h1>
-    <p class="ef-lead">The address may be old, mistyped, or no longer part of the public site.</p>
-    <div class="ef-actions">
-      <a class="ef-button" data-ef-variant="primary" href="/">Go home</a>
-      <a class="ef-button" href="/blog/">Browse writing</a>
+            """<section class="forma-hero" aria-labelledby="not-found-title">
+  <div class="forma-hero__content">
+    <p class="forma-eyebrow">404</p>
+    <h1 class="forma-hero__title" id="not-found-title">That page is not here.</h1>
+    <p class="forma-lead">The address may be old, mistyped, or no longer part of the public site.</p>
+    <div class="forma-actions">
+      <a class="forma-button" data-forma-variant="primary" href="/">Go home</a>
+      <a class="forma-button" href="/blog/">Browse writing</a>
     </div>
   </div>
 </section>"""
@@ -263,13 +267,13 @@ module RenderingPages =
         let canonical = routeUrl (ValidatedPost.route post)
 
         let content =
-            $"""<section class="ef-hero" aria-labelledby="unpublished-title">
-  <div class="ef-hero__content">
-    <p class="ef-eyebrow">Unpublished</p>
-    <h1 class="ef-hero__title" id="unpublished-title">{encode (ValidatedPost.title post)}</h1>
-    <p class="ef-lead">This article is not currently published. This compatibility page preserves a URL that existed on an earlier version of the site without republishing draft content.</p>
-    <div class="ef-actions">
-      <a class="ef-button" data-ef-variant="primary" href="/blog/">Browse current writing</a>
+            $"""<section class="forma-hero" aria-labelledby="unpublished-title">
+  <div class="forma-hero__content">
+    <p class="forma-eyebrow">Unpublished</p>
+    <h1 class="forma-hero__title" id="unpublished-title">{encode (ValidatedPost.title post)}</h1>
+    <p class="forma-lead">This article is not currently published. This compatibility page preserves a URL that existed on an earlier version of the site without republishing draft content.</p>
+    <div class="forma-actions">
+      <a class="forma-button" data-forma-variant="primary" href="/blog/">Browse current writing</a>
     </div>
   </div>
 </section>"""

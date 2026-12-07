@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <!-- .NET WebAssembly host for the F# search engine. It contains no
+       application code: Program.cs only exports Limen's single Dispatch
+       entry point, because .NET's [JSExport] generator is a C# source
+       generator. All state, transitions and projection are F#. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>KevinMiller.Site.Wasm</RootNamespace>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- IL2040: FSharp.Core 10 ships ILLink substitutions for resources it no
+         longer embeds; the trimmer reports them as missing. Nothing is lost. -->
+    <NoWarn>$(NoWarn);CA1416;IL2040</NoWarn>
+    <!-- The engine formats dates itself; no ICU data is shipped. -->
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <InvariantTimezone>true</InvariantTimezone>
+    <PublishTrimmed>true</PublishTrimmed>
+    <TrimMode>full</TrimMode>
+    <DebuggerSupport>false</DebuggerSupport>
+    <EventSourceSupport>false</EventSourceSupport>
+    <UseSystemResourceKeys>true</UseSystemResourceKeys>
+    <WasmEmitSymbolMap>false</WasmEmitSymbolMap>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- English only: no FSharp.Core satellite resource folders. -->
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- GitHub Pages compresses on the fly; precompressed copies would only
+         double the artifact. -->
+    <CompressionEnabled>false</CompressionEnabled>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../KevinMiller.Site.Engine/KevinMiller.Site.Engine.fsproj" />
+    <SupportedPlatform Include="browser" />
+  </ItemGroup>
+</Project>
