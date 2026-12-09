@@ -1,0 +1,12 @@
+{
+  "structuralReview": {
+    "excludePaths": [
+      "dist-v2",
+      "vendor",
+      "src/KevinMiller.Site.Wasm/bin",
+      "src/KevinMiller.Site.Wasm/obj",
+      "tests/browser/node_modules",
+      "tests/browser/test-results"
+    ]
+  }
+}

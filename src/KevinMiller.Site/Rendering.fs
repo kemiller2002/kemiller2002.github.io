@@ -4,6 +4,7 @@ module Rendering =
     let home = RenderingEditorial.home
     let archive = RenderingEditorial.archive
     let article = RenderingEditorial.article
+    let search = RenderingEditorial.search
     let about = RenderingPages.about
     let contact = RenderingPages.contact
     let speaking = RenderingPages.speaking

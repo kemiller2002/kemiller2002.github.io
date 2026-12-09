@@ -37,6 +37,7 @@ module Syndication =
         let roots =
             [ "/"
               "/blog/"
+              "/search/"
               "/about/"
               "/contact/"
               "/echelon-systems/"
@@ -76,9 +77,7 @@ module Syndication =
                 let identity = ValidatedPost.identity post
                 let route = ValidatedPost.route post
                 let url = fullUrl route
-                let summary =
-                    ValidatedPost.description post
-                    |> Option.defaultValue "Writing by Kevin M. Miller."
+                let summary = Articles.excerpt 280 post
 
                 XElement(
                     atom + "entry",
@@ -100,6 +99,63 @@ module Syndication =
                 XElement(atom + "updated", updated),
                 XElement(atom + "author", XElement(atom + "name", "Kevin M. Miller")),
                 entryElements
+            )
+
+        let document = XDocument(root)
+        document.Declaration <- XDeclaration("1.0", "utf-8", null)
+        document.ToString(SaveOptions.DisableFormatting)
+
+    let private rfc822 (date: DateOnly) =
+        date.ToDateTime(TimeOnly.MinValue).ToString("ddd, dd MMM yyyy '00:00:00 +0000'", CultureInfo.InvariantCulture)
+
+    /// RSS 2.0 for readers that do not follow Atom; the same twenty newest
+    /// articles as /feed.xml.
+    let rssFeed posts =
+        let entries = published posts |> List.truncate 20
+        let atomLink = XName.Get("link", atom.NamespaceName)
+
+        let lastBuild =
+            match entries with
+            | latest :: _ -> latest |> ValidatedPost.identity |> SourceIdentity.legacyDate |> rfc822
+            | [] -> rfc822 (DateOnly(1970, 1, 1))
+
+        let items =
+            entries
+            |> List.map (fun post ->
+                let url = fullUrl (ValidatedPost.route post)
+
+                XElement(
+                    XName.Get("item"),
+                    XElement(XName.Get("title"), ValidatedPost.title post),
+                    XElement(XName.Get("link"), url),
+                    XElement(XName.Get("guid"), XAttribute(XName.Get("isPermaLink"), "true"), url),
+                    XElement(XName.Get("pubDate"), rfc822 (post |> ValidatedPost.identity |> SourceIdentity.legacyDate)),
+                    XElement(XName.Get("description"), Articles.excerpt 280 post)
+                ))
+
+        let channel =
+            XElement(
+                XName.Get("channel"),
+                XElement(XName.Get("title"), "Kevin M. Miller — Writing"),
+                XElement(XName.Get("link"), fullUrl "/blog/"),
+                XElement(XName.Get("description"), "Essays and technical notes by Kevin M. Miller on engineering, systems, leadership and judgment."),
+                XElement(XName.Get("language"), "en-us"),
+                XElement(XName.Get("lastBuildDate"), lastBuild),
+                XElement(
+                    atomLink,
+                    XAttribute(XName.Get("href"), fullUrl "/rss.xml"),
+                    XAttribute(XName.Get("rel"), "self"),
+                    XAttribute(XName.Get("type"), "application/rss+xml")
+                ),
+                items
+            )
+
+        let root =
+            XElement(
+                XName.Get("rss"),
+                XAttribute(XName.Get("version"), "2.0"),
+                XAttribute(XNamespace.Xmlns + "atom", atom.NamespaceName),
+                channel
             )
 
         let document = XDocument(root)

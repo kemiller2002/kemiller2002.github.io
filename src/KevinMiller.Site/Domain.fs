@@ -29,6 +29,16 @@ type SourceIdentity =
       Day: int
       Slug: string }
 
+/// BCL results whose nullness annotation varies between F# compiler builds
+/// (for example `Path.GetFileName` and `WebUtility.HtmlEncode`). Taking the
+/// argument as `string | null` compiles without nullness warnings whether the
+/// compiler infers the call as nullable or not.
+module NullableText =
+    let orEmpty (value: string | null) : string =
+        match value with
+        | null -> ""
+        | text -> text
+
 module SourceIdentity =
     let private filePattern =
         Regex(
@@ -37,8 +47,8 @@ module SourceIdentity =
         )
 
     let tryCreate (sourcePath: string) =
-        match Path.GetFileName(sourcePath) with
-        | null ->
+        match Path.GetFileName(sourcePath) |> NullableText.orEmpty with
+        | "" ->
             Error
                 { Code = "POST-FILENAME"
                   Severity = FindingSeverity.Error

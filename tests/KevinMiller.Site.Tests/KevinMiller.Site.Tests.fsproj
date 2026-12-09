@@ -17,11 +17,15 @@
 
   <ItemGroup>
     <ProjectReference Include="../../src/KevinMiller.Site/KevinMiller.Site.fsproj" />
+    <ProjectReference Include="../../src/KevinMiller.Site.Search/KevinMiller.Site.Search.fsproj" />
+    <ProjectReference Include="../../src/KevinMiller.Site.Engine/KevinMiller.Site.Engine.fsproj" />
   </ItemGroup>
 
   <ItemGroup>
     <Compile Include="FrontMatterTests.fs" />
     <Compile Include="MarkdownTests.fs" />
     <Compile Include="RenderingTests.fs" />
+    <Compile Include="SearchTests.fs" />
+    <Compile Include="EngineTests.fs" />
   </ItemGroup>
 </Project>

@@ -16,9 +16,8 @@ import {
   settleFontsAndFrames,
   wasFocusedDuringSequence
 } from "./forma-conformance/index.mjs";
-import { CHROME, DUPLICATE_TITLES, KNOWN_CONTENT_NAMES, NEUTRAL, ROUTES, SURFACES, declaredActionsFor, headingOf } from "./surfaces.mjs";
+import { CHROME, DUPLICATE_TITLES, KNOWN_CONTENT_NAMES, NAV_NAMES, NEUTRAL, ROUTES, SURFACES, declaredActionsFor, headingOf } from "./surfaces.mjs";
 
-const NAV_NAMES = ["Home", "Writing", "Work", "Speaking", "About", "Contact"];
 const escape = value => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const annotate = (type, description) => test.info().annotations.push({ type, description });
 const pathPattern = destination => new RegExp(`^https?://[^/]+${escape(destination)}$`);
@@ -31,7 +30,11 @@ const SCOPES = Object.freeze({
   main: page => page.getByRole("main")
 });
 const scoped = (page, scope) => (scope ? SCOPES[scope](page) : page);
-const control = (page, action) => scoped(page, action.scope).getByRole(action.control.role, { name: action.control.name, exact: typeof action.control.name === "string" });
+const byRole = (page, action) => scoped(page, action.scope).getByRole(action.control.role, { name: action.control.name, exact: typeof action.control.name === "string" });
+// A class named by content is narrowed to the hrefs it declares.
+const control = (page, action) => (action.hrefPrefix ? byRole(page, action).and(page.locator(`[href^="${action.hrefPrefix}"]`)) : byRole(page, action));
+const declares = (action, item) =>
+  action.control.role === item.role && nameMatches(action.control.name, item.name) && (!action.hrefPrefix || (item.href ?? "").startsWith(action.hrefPrefix));
 
 // Every generated post, read from the generated sitemap.
 const SITEMAP = readFileSync(new URL("../../../dist-v2/sitemap.xml", import.meta.url), "utf8");
@@ -60,7 +63,7 @@ for (const width of CONTRACT_WIDTHS) {
         await settleFontsAndFrames(page);
         const declared = declaredActionsFor(route);
         const rendered = await inventoryActions(page.locator("body"));
-        const undeclared = rendered.filter(item => !declared.some(action => action.control.role === item.role && nameMatches(action.control.name, item.name)));
+        const undeclared = rendered.filter(item => !declared.some(action => declares(action, item)));
         expect(undeclared.map(item => `${item.role} "${item.name}" -> ${item.href}`), "ULI-A10: enabled actions without a declared contract").toEqual([]);
         expect(rendered.filter(item => !item.name), "ULI-A06: actions without an accessible name").toEqual([]);
       });
@@ -90,7 +93,7 @@ for (const width of CONTRACT_WIDTHS) {
       await settleFontsAndFrames(page);
       const [header, eyebrow] = await Promise.all([
         page.getByRole("banner").boundingBox(),
-        page.getByRole("main").locator(".ef-eyebrow").first().boundingBox()
+        page.getByRole("main").locator(".forma-eyebrow").first().boundingBox()
       ]);
       return { path: route.path, gap: Math.round(eyebrow.y - (header.y + header.height)) };
     };
@@ -113,14 +116,17 @@ for (const route of ROUTES) {
           const hrefs = await instances.evaluateAll(elements => elements.map(element => element.getAttribute("href")));
           expect(hrefs.length, `${action.id} has instances on ${route.path}`).toBeGreaterThan(0);
           for (const href of hrefs) {
-            if (href.startsWith("/")) expect((await request.get(href)).status(), href).toBe(200);
+            if (href.startsWith("#")) await expect(page.locator(href)).toHaveCount(1);
+            else if (href.startsWith("/")) expect((await request.get(href)).status(), href).toBe(200);
             else expect(new URL(href).protocol, href).toBe("https:");
           }
           return;
         }
+        // Engine controls exist only in some engine states (echelon.spec.mjs).
+        if (action.kind === "engine") return;
         await expect(instances).toHaveCount(1);
         await expect(instances).toHaveAttribute("href", action.destination);
-        if (action.kind === "navigate") expect((await request.get(action.destination)).status(), action.destination).toBe(200);
+        if (action.kind === "navigate" || action.kind === "feed") expect((await request.get(action.destination)).status(), action.destination).toBe(200);
         if (action.kind === "anchor") await expect(page.locator(action.destination)).toHaveCount(1);
         if (action.kind === "external") expect(new URL(action.destination).protocol).toBe("https:");
       });
@@ -153,6 +159,11 @@ for (const width of [390, 1280]) {
           const first = control(page, action).first();
           const name = await first.evaluate(element => element.getAttribute("aria-label") ?? element.textContent.trim());
           const href = await first.getAttribute("href");
+          if (href.startsWith("#")) {
+            const report = await expectActionOutcome(page, { ruleId: "ULI-A02", action: { role: "link", name, scope: scoped(page, action.scope) }, outcome: { kind: "url", expected: pathPattern(`${start}${href}`) } });
+            expect(report.status).toBe("PASS");
+            return;
+          }
           if (!href.startsWith("/")) {
             await expect(first).toHaveAttribute("href", /^https:\/\//);
             return;
@@ -219,7 +230,7 @@ test.describe("every post at 320px", () => {
       expect(rendered.filter(item => !item.name), "ULI-A06: actions without an accessible name").toEqual([]);
       const destinations = rendered.reduce((acc, item) => ({ ...acc, [item.name]: [...new Set([...(acc[item.name] ?? []), item.href])] }), {});
       const ambiguous = Object.entries(destinations)
-        .filter(([name, hrefs]) => hrefs.length > 1 && !DUPLICATE_TITLES.some(title => name === `Read: ${title}`) && !(KNOWN_CONTENT_NAMES[path] ?? []).includes(name))
+        .filter(([name, hrefs]) => hrefs.length > 1 && !DUPLICATE_TITLES.some(title => name === `Read: ${title}` || name === title) && !(KNOWN_CONTENT_NAMES[path] ?? []).includes(name))
         .map(([name, hrefs]) => `${name} -> ${hrefs.join(" | ")}`);
       expect(ambiguous, "ULI-A06: one name, several destinations").toEqual([]);
     });

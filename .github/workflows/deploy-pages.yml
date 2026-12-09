@@ -34,15 +34,16 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install pinned Forma presentation
-        uses: kemiller2002/forma/actions/install-presentation@v0.3.0
-        with:
-          lock: forma.lock
+      # Forma, the Echelon theme, Folio and Limen are pinned release assets in
+      # echelon.lock.json. Nothing is written unless its sha256 matches.
+      - name: Restore pinned Echelon components (sha256-verified)
+        run: dotnet run --project src/KevinMiller.Site/KevinMiller.Site.fsproj --configuration Release -- restore --root .
 
-      - name: Check personal-site CSS boundary
-        uses: kemiller2002/forma/actions/check-site-css@v0.3.0
-        with:
-          files: site-src/assets/site.css
+      - name: Install the .NET WebAssembly build tools
+        run: dotnet workload install wasm-tools
+
+      - name: Publish the F# search engine to WebAssembly
+        run: dotnet publish src/KevinMiller.Site.Wasm/KevinMiller.Site.Wasm.csproj --configuration Release
 
       - name: Verify Praxis and Ordo governance
         run: |
@@ -65,6 +66,10 @@ jobs:
       - name: Generate static site
         run: dotnet run --project src/KevinMiller.Site/KevinMiller.Site.fsproj --configuration Release --no-build -- build --root . --out dist-v2
 
+      # Includes the forbidden-framework gate (Knockout must not return in
+      # source, manifests, vendored files or output), pinned-asset integrity,
+      # Folio print wiring, WebAssembly wiring, module resolution, the search
+      # index and the pre-migration content baseline.
       - name: Verify generated site
         run: dotnet run --project src/KevinMiller.Site/KevinMiller.Site.fsproj --configuration Release --no-build -- verify-site --root . --out dist-v2
 
@@ -92,7 +97,7 @@ jobs:
         working-directory: tests/browser
         env:
           SITE_BASE_URL: http://127.0.0.1:4001
-        run: npx playwright test site.spec.mjs --workers=1 --reporter=line
+        run: npx playwright test site.spec.mjs echelon.spec.mjs --workers=1 --reporter=line
 
       - name: Package inspectable build artifact
         run: tar -czf site-release.tar.gz dist-v2

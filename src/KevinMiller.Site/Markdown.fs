@@ -11,8 +11,11 @@ module MarkdownRenderer =
     let private headingTagPattern =
         Regex("""<(?<close>/?)h(?<level>[1-6])\b""", RegexOptions.IgnoreCase ||| RegexOptions.Compiled)
 
-    let private preBlockPattern =
-        Regex("""<pre\b.*?</pre>""", RegexOptions.IgnoreCase ||| RegexOptions.Singleline ||| RegexOptions.Compiled)
+    let private preOpenPattern =
+        Regex("""<pre\b[^>]*>""", RegexOptions.IgnoreCase ||| RegexOptions.Compiled)
+
+    let private imagePattern =
+        Regex("""<img\b(?![^>]*\bloading=)""", RegexOptions.IgnoreCase ||| RegexOptions.Compiled)
 
     /// The page shell owns the single level-one heading. A body that uses h1
     /// (Markdown "#" or historical raw HTML) is shifted one level down so the
@@ -29,15 +32,22 @@ module MarkdownRenderer =
         else
             html
 
-    /// Code keeps its line structure, so a long line scrolls inside a labeled,
-    /// keyboard-focusable Forma bounded-overflow container instead of widening
-    /// the page (visual-engineering ULI-L05: contained, labeled scroller).
+    /// Code keeps its line structure, so a long line scrolls inside Forma's
+    /// code region (`.forma-code`: contained overflow) that is labeled and
+    /// keyboard-focusable instead of widening the page (ULI-L05).
     let containCodeBlocks (html: string) =
-        preBlockPattern.Replace(
-            html,
-            MatchEvaluator(fun matched ->
-                $"""<div class="ef-bounded-overflow" role="group" aria-label="Code sample" tabindex="0">{matched.Value}</div>""")
-        )
+        preOpenPattern.Replace(html, """<pre class="forma-code" role="region" aria-label="Code sample" tabindex="0">""")
+
+    /// Article images are below the fold far more often than not; the browser
+    /// may defer them. An explicit loading attribute in the source wins.
+    let deferImages (html: string) =
+        imagePattern.Replace(html, "<img loading=\"lazy\" decoding=\"async\"")
 
     let render (markdown: string) =
-        Markdown.ToHtml(markdown, pipeline) |> demoteHeadings |> containCodeBlocks
+        Markdown.ToHtml(markdown, pipeline) |> demoteHeadings |> containCodeBlocks |> deferImages
+
+    /// The article's words without markup, for excerpts, reading time and the
+    /// search index.
+    let plainText (markdown: string) =
+        let text = Markdown.ToPlainText(markdown, pipeline)
+        Regex.Replace(Regex.Replace(text, "<[^>]+>", " "), @"\s+", " ").Trim()

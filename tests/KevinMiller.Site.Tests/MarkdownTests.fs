@@ -76,6 +76,6 @@ After.
     [<Fact>]
     member _.ContainsCodeBlocksInALabeledScroller() =
         let html = MarkdownRenderer.render "```\nlet aVeryLongLine = 1\n```\n\nText.\n"
-        Assert.Contains("""<div class="ef-bounded-overflow" role="group" aria-label="Code sample" tabindex="0"><pre>""", html)
-        Assert.Contains("</pre></div>", html)
+        Assert.Contains("""<pre class="forma-code" role="region" aria-label="Code sample" tabindex="0">""", html)
+        Assert.DoesNotContain("forma-bounded-overflow", html)
         Assert.Contains("<p>Text.</p>", html)

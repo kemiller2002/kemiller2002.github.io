@@ -4,7 +4,7 @@
   "repository": "kevin-miller-site",
   "actor": "anthropic/claude-code",
   "startedAt": "2026-09-29T09:27:07.297Z",
-  "updatedAt": "2026-10-13T23:51:45.000Z",
+  "updatedAt": "2026-12-07T18:03:52.000Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -443,6 +443,59 @@
       },
       "completedAt": "2026-10-13T23:51:45.000Z",
       "conclusion": "site-ui; ambiguous index names, duplicate post h1, code-block overflow and a malformed legacy pre fixed at source; 510/510 conformance tests pass locally and in CI (PR #19 site-v2-check ui-conformance job 115596659539, evidence artifact at head 55c2a4f); content debt recorded in backlog"
+    },
+    {
+      "id": "KMM-SITE-020",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/KevinMiller.Site.Engine/Search.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/KevinMiller.Site/ReleaseGates.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/KevinMiller.Site.Tests/EngineTests.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/browser/echelon.spec.mjs"
+        },
+        {
+          "type": "handoff",
+          "path": "docs/echelon-migration.md"
+        }
+      ],
+      "updatedAt": "2026-12-07T18:03:52.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261207T170302620Z-324648d3"
+      ],
+      "latestCheckpoint": {
+        "id": "3dd3683c6280f586a29449b8",
+        "recordedAt": "2026-12-07T18:03:44.000Z",
+        "executionId": "EXE-20261207T170302620Z-324648d3",
+        "repository": "kevin-miller-site",
+        "branch": "claude/confident-gauss-6utxzp",
+        "commit": "873a717c2958718cc03aaa8e42360bb14bbc12b6",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/kemiller2002.github.io"
+        },
+        "remoteBranch": "claude/confident-gauss-6utxzp",
+        "remoteCommit": "873a717c2958718cc03aaa8e42360bb14bbc12b6",
+        "summary": "Echelon-native migration implemented: pinned Forma 1.3.1/Echelon 1.1.3/Folio 0.4.3/Limen 0.9.1, redesign, Folio article+print, Limen-hosted F# WASM search, release gates (Knockout, content baseline), 58 unit + 18 e2e + 53 responsive/axe + 600 conformance passing locally",
+        "nextAction": "Open draft PR; confirm CI on the PR head; address review",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-12-07T18:03:52.000Z"
     }
   ]
 }
